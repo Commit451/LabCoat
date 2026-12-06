@@ -66,7 +66,7 @@ class GitLab private constructor(
                 .build()
         return apolloClient.rxQueryMapErrors(query)
                 .singleOrError()
-                .map { it.currentUser() }
+                .map { it.currentUser()!! }
     }
 
     fun feed(url: String): Single<Response<List<Entry>>> {

@@ -17,7 +17,7 @@ import io.reactivex.rxjava3.core.Observable
  */
 @JvmSynthetic
 @CheckReturnValue
-inline fun <D : Operation.Data, T, V : Operation.Variables> ApolloClient.rxQueryMapErrors(
+inline fun <D : Operation.Data, T : Any, V : Operation.Variables> ApolloClient.rxQueryMapErrors(
         query: Query<D, T, V>,
         configure: ApolloQueryCall<T>.() -> ApolloQueryCall<T> = { this }
 ): Observable<T> = query(query).configure().rx().map {
@@ -25,6 +25,6 @@ inline fun <D : Operation.Data, T, V : Operation.Variables> ApolloClient.rxQuery
     if (errors != null) {
         throw ResponseException(errors)
     } else {
-        it.data
+        it.data!!
     }
 }

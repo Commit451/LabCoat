@@ -15,30 +15,30 @@ import io.reactivex.rxjava3.schedulers.Schedulers
 import retrofit2.HttpException
 import retrofit2.Response
 
-fun <T> Single<T>.with(lifecycleOwner: LifecycleOwner): SingleSubscribeProxy<T> {
+fun <T : Any> Single<T>.with(lifecycleOwner: LifecycleOwner): SingleSubscribeProxy<T> {
     return subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .autoDispose(AndroidLifecycleScopeProvider.from(lifecycleOwner))
 }
 
-fun <T> Single<T>.with(baseActivity: BaseActivity): SingleSubscribeProxy<T> {
+fun <T : Any> Single<T>.with(baseActivity: BaseActivity): SingleSubscribeProxy<T> {
     return subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .autoDispose(baseActivity.scopeProvider)
 }
 
-fun <T> Single<T>.with(baseFragment: BaseFragment): SingleSubscribeProxy<T> {
+fun <T : Any> Single<T>.with(baseFragment: BaseFragment): SingleSubscribeProxy<T> {
     return subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .autoDispose(baseFragment.scopeProvider)
 }
 
-fun <T> Single<Response<T>>.mapResponseSuccess(): Single<T> {
+fun <T : Any> Single<Response<T>>.mapResponseSuccess(): Single<T> {
     return flatMap { response ->
         if (!response.isSuccessful) {
             error(HttpException(response))
         } else {
-            Single.just(response.body())
+            Single.just(response.body()!!)
         }
     }
 }
