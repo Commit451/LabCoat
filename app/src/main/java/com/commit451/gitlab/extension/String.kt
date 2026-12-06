@@ -34,5 +34,5 @@ fun String.resolveUrl(account: Account): String {
 }
 
 fun String.toLowercaseRoot(): String {
-    return toLowerCase(Locale.ROOT)
+    return lowercase(Locale.ROOT)
 }
