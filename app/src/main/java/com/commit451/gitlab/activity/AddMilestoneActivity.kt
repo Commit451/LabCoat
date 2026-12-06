@@ -115,7 +115,7 @@ class AddMilestoneActivity : MorphActivity() {
                     now.get(Calendar.MONTH),
                     now.get(Calendar.DAY_OF_MONTH)
             )
-            dpd.accentColor = this.themeAttrColor(R.attr.colorAccent)
+            dpd.accentColor = this.themeAttrColor(androidx.appcompat.R.attr.colorAccent)
             dpd.show(supportFragmentManager, "date_picker")
         }
     }

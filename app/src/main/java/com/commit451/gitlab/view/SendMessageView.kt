@@ -45,7 +45,7 @@ class SendMessageView : LinearLayout {
     private fun init() {
         View.inflate(context, R.layout.view_send_message, this)
         orientation = HORIZONTAL
-        setBackgroundColor(context.themeAttrColor(R.attr.colorPrimary))
+        setBackgroundColor(context.themeAttrColor(androidx.appcompat.R.attr.colorPrimary))
         elevation = resources.getDimensionPixelSize(R.dimen.toolbar_elevation).toFloat()
         buttonSend.setOnClickListener {
             callback?.onSendClicked(textNote.text.toString())

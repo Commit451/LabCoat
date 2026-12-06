@@ -210,7 +210,7 @@ class ProjectFragment : BaseFragment() {
     }
 
     private fun getReadmeType(filename: String): Int {
-        when (filename.toLowerCase(Locale.ROOT)) {
+        when (filename.lowercase(Locale.ROOT)) {
             "readme.md" -> return README_TYPE_MARKDOWN
             "readme.html", "readme.htm" -> return README_TYPE_HTML
             "readme.txt" -> return README_TYPE_TEXT

@@ -24,7 +24,7 @@ class AccountAdapter(context: Context, private val listener: Listener) : Recycle
     }
 
     private val accounts = mutableListOf<Account>()
-    private val colorControlHighlight: Int = context.themeAttrColor(R.attr.colorControlHighlight)
+    private val colorControlHighlight: Int = context.themeAttrColor(androidx.appcompat.R.attr.colorControlHighlight)
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
         when (viewType) {

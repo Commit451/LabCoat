@@ -272,7 +272,7 @@ class LoginActivity : BaseActivity() {
                     .show()
 
             dialog.findViewById<TextView>(android.R.id.message).movementMethod = LinkMovementMethod.getInstance()
-        } else if (t is SSLPeerUnverifiedException && t.message?.toLowerCase()!!.contains("hostname")) {
+        } else if (t is SSLPeerUnverifiedException && t.message?.lowercase(java.util.Locale.getDefault())!!.contains("hostname")) {
             currentAccount.trustedHostname = null
             val hostNameVerifier = currentGitLab?.client?.hostnameVerifier as? CustomHostnameVerifier
             val finalHostname = hostNameVerifier?.lastFailedHostname

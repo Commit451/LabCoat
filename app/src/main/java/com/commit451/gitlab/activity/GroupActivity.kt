@@ -123,7 +123,7 @@ class GroupActivity : BaseActivity() {
 
     private fun bindPalette(palette: Palette) {
         val animationTime = 1000
-        val vibrantColor = palette.getVibrantColor(this.themeAttrColor(R.attr.colorAccent))
+        val vibrantColor = palette.getVibrantColor(this.themeAttrColor(androidx.appcompat.R.attr.colorAccent))
         val darkerColor = Easel.darkerColor(vibrantColor)
 
         window.navigationBarColorAnimator(darkerColor)
@@ -131,12 +131,12 @@ class GroupActivity : BaseActivity() {
                 .start()
 
         ObjectAnimator.ofObject(collapsingToolbarLayout, "contentScrimColor", ArgbEvaluator(),
-                this.themeAttrColor(R.attr.colorPrimary), vibrantColor)
+                this.themeAttrColor(androidx.appcompat.R.attr.colorPrimary), vibrantColor)
                 .setDuration(animationTime.toLong())
                 .start()
 
         ObjectAnimator.ofObject(collapsingToolbarLayout, "statusBarScrimColor", ArgbEvaluator(),
-                this.themeAttrColor(R.attr.colorPrimaryDark), darkerColor)
+                this.themeAttrColor(androidx.appcompat.R.attr.colorPrimaryDark), darkerColor)
                 .setDuration(animationTime.toLong())
                 .start()
 

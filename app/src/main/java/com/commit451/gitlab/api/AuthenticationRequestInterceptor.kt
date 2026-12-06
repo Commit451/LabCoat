@@ -35,10 +35,10 @@ class AuthenticationRequestInterceptor(private val account: Account) : Intercept
     }
 
     private fun isSameServer(requestUrl: String, serverUrl: String): Boolean {
-        var cleanUrl = requestUrl.toLowerCase()
+        var cleanUrl = requestUrl.lowercase(java.util.Locale.getDefault())
         cleanUrl = cleanUrl.substring(cleanUrl.indexOf(':'))
 
-        var cleanServerUrl = serverUrl.toLowerCase()
+        var cleanServerUrl = serverUrl.lowercase(java.util.Locale.getDefault())
         cleanServerUrl = cleanServerUrl.substring(cleanServerUrl.indexOf(':'))
 
         return cleanUrl.startsWith(cleanServerUrl)

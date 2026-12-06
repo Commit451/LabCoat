@@ -25,10 +25,10 @@ class OpenSignInAuthenticator(private val account: Account) : Authenticator {
     override fun authenticate(route: Route?, response: Response): Request? {
         val url = response.request.url
 
-        var cleanUrl = url.toString().toLowerCase()
+        var cleanUrl = url.toString().lowercase(java.util.Locale.getDefault())
         cleanUrl = cleanUrl.substring(cleanUrl.indexOf(':'))
 
-        var cleanServerUrl = account.serverUrl.toString().toLowerCase()
+        var cleanServerUrl = account.serverUrl.toString().lowercase(java.util.Locale.getDefault())
         cleanServerUrl = cleanServerUrl.substring(cleanServerUrl.indexOf(':'))
 
         //Ensure that we only check urls of the gitlab instance

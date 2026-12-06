@@ -198,7 +198,7 @@ object Navigator {
 
     private fun startMorphActivity(activity: Activity, fab: View?, @DrawableRes drawableRes: Int, intent: Intent) {
         if (fab != null) {
-            FabTransform.addExtras(intent, activity.themeAttrColor(R.attr.colorAccent),
+            FabTransform.addExtras(intent, activity.themeAttrColor(androidx.appcompat.R.attr.colorAccent),
                     drawableRes)
             val options = ActivityOptions.makeSceneTransitionAnimation(activity, fab, activity.getString(R.string.transition_morph))
             activity.startActivity(intent, options.toBundle())

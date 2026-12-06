@@ -87,7 +87,7 @@ class UserActivity : BaseActivity() {
 
     private fun bindPalette(palette: Palette) {
         val animationTime = 1000
-        val vibrantColor = palette.getVibrantColor(this.themeAttrColor(R.attr.colorPrimary))
+        val vibrantColor = palette.getVibrantColor(this.themeAttrColor(androidx.appcompat.R.attr.colorPrimary))
         val darkerColor = this.themeAttrColor(vibrantColor)
 
         window.navigationBarColorAnimator(darkerColor)
@@ -96,12 +96,12 @@ class UserActivity : BaseActivity() {
         window.statusBarColor = darkerColor
 
         ObjectAnimator.ofObject(collapsingToolbarLayout, "contentScrimColor", ArgbEvaluator(),
-                this.themeAttrColor(R.attr.colorPrimary), vibrantColor)
+                this.themeAttrColor(androidx.appcompat.R.attr.colorPrimary), vibrantColor)
                 .setDuration(animationTime.toLong())
                 .start()
 
         ObjectAnimator.ofObject(collapsingToolbarLayout, "statusBarScrimColor", ArgbEvaluator(),
-                this.themeAttrColor(R.attr.colorPrimaryDark), darkerColor)
+                this.themeAttrColor(androidx.appcompat.R.attr.colorPrimaryDark), darkerColor)
                 .setDuration(animationTime.toLong())
                 .start()
 

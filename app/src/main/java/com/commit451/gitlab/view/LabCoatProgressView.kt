@@ -25,7 +25,7 @@ class LabCoatProgressView : MaterialProgressBar {
     }
 
     private fun init() {
-        val color = context.themeAttrColor(R.attr.colorAccent)
+        val color = context.themeAttrColor(androidx.appcompat.R.attr.colorAccent)
         supportProgressTintList = ColorStateList.valueOf(color)
     }
 }

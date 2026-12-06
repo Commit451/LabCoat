@@ -30,7 +30,7 @@ class BranchViewHolder(view: View) : RecyclerView.ViewHolder(view) {
     private var colorHighlighted: Int = 0
 
     init {
-        colorHighlighted = context.themeAttrColor(R.attr.colorControlHighlight)
+        colorHighlighted = context.themeAttrColor(androidx.appcompat.R.attr.colorControlHighlight)
     }
 
     fun bind(branch: Branch, selected: Boolean) {

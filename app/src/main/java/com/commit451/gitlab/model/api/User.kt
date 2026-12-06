@@ -65,7 +65,7 @@ data class User(
         const val STATE_BLOCKED = "blocked"
 
         fun getAccessLevel(accessLevel: String): Int {
-            when (accessLevel.toLowerCase()) {
+            when (accessLevel.lowercase(java.util.Locale.getDefault())) {
                 "guest" -> return 10
                 "reporter" -> return 20
                 "developer" -> return 30
