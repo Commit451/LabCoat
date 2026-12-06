@@ -3,7 +3,10 @@ package com.commit451.gitlab.activity
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.widget.TextView
 import androidx.core.view.GravityCompat
+import androidx.drawerlayout.widget.DrawerLayout
+import androidx.recyclerview.widget.RecyclerView
 import com.commit451.aloy.DynamicGridLayoutManager
 import com.commit451.gitlab.App
 import com.commit451.gitlab.R
@@ -14,8 +17,9 @@ import com.commit451.gitlab.event.ReloadDataEvent
 import com.commit451.gitlab.model.api.Group
 import com.commit451.gitlab.navigation.Navigator
 import com.commit451.gitlab.util.LoadHelper
+import com.commit451.gitlab.view.LabCoatSwipeRefreshLayout
 import com.commit451.gitlab.viewHolder.GroupViewHolder
-import kotlinx.android.synthetic.main.activity_groups.*
+import com.google.android.material.appbar.MaterialToolbar
 import org.greenrobot.eventbus.Subscribe
 
 /**
@@ -29,6 +33,21 @@ class GroupsActivity : BaseActivity() {
             return Intent(context, GroupsActivity::class.java)
         }
     }
+
+    private val drawerLayout: DrawerLayout
+        get() = requireNotNull(findViewById<DrawerLayout>(R.id.drawerLayout))
+
+    private val toolbar: MaterialToolbar
+        get() = requireNotNull(findViewById<MaterialToolbar>(R.id.toolbar))
+
+    private val swipeRefreshLayout: LabCoatSwipeRefreshLayout
+        get() = requireNotNull(findViewById<LabCoatSwipeRefreshLayout>(R.id.swipeRefreshLayout))
+
+    private val listGroups: RecyclerView
+        get() = requireNotNull(findViewById<RecyclerView>(R.id.listGroups))
+
+    private val textMessage: TextView
+        get() = requireNotNull(findViewById<TextView>(R.id.textMessage))
 
     private lateinit var adapter: BaseAdapter<Group, GroupViewHolder>
     private lateinit var loadHelper: LoadHelper<Group>

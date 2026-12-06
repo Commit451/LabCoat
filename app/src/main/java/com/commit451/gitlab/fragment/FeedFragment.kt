@@ -5,6 +5,9 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.FrameLayout
+import android.widget.TextView
+import androidx.recyclerview.widget.RecyclerView
 import com.commit451.addendum.design.snackbar
 import com.commit451.gitlab.App
 import com.commit451.gitlab.R
@@ -12,10 +15,9 @@ import com.commit451.gitlab.adapter.BaseAdapter
 import com.commit451.gitlab.model.rss.Entry
 import com.commit451.gitlab.navigation.Navigator
 import com.commit451.gitlab.util.LoadHelper
+import com.commit451.gitlab.view.LabCoatSwipeRefreshLayout
 import com.commit451.gitlab.viewHolder.FeedEntryViewHolder
 import com.novoda.simplechromecustomtabs.SimpleChromeCustomTabs
-import kotlinx.android.synthetic.main.fragment_feed.*
-import kotlinx.android.synthetic.main.fragment_feed.swipeRefreshLayout
 
 /**
  * Takes an RSS feed url and shows the feed
@@ -35,6 +37,18 @@ class FeedFragment : BaseFragment() {
             return fragment
         }
     }
+
+    private val root: FrameLayout
+        get() = requireNotNull(requireView().findViewById<FrameLayout>(R.id.root))
+
+    private val swipeRefreshLayout: LabCoatSwipeRefreshLayout
+        get() = requireNotNull(requireView().findViewById<LabCoatSwipeRefreshLayout>(R.id.swipeRefreshLayout))
+
+    private val listEntries: RecyclerView
+        get() = requireNotNull(requireView().findViewById<RecyclerView>(R.id.listEntries))
+
+    private val textMessage: TextView
+        get() = requireNotNull(requireView().findViewById<TextView>(R.id.textMessage))
 
     private lateinit var adapter: BaseAdapter<Entry, FeedEntryViewHolder>
     private lateinit var loadHelper: LoadHelper<Entry>

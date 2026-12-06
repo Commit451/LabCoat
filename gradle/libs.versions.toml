@@ -1,0 +1,97 @@
+[versions]
+agp = "9.5.3"
+kotlin = "2.5.0"
+versionsPlugin = "0.67.0"
+compileSdk = "29"
+minSdk = "21"
+targetSdk = "29"
+apollo = "2.2.0"
+fabric = "1.31.2"
+googleServices = "4.3.3"
+retrofit = "2.9.0"
+okhttp = "4.7.2"
+moshi = "1.9.3"
+autodispose = "2.0.0"
+adapterLayout = "1.2.0"
+addendum = "2.1.1"
+materialDialogs = "0.9.6.0"
+timber = "4.7.1"
+crashlytics = "2.10.1"
+
+[libraries]
+kotlinStdlib = { module = "org.jetbrains.kotlin:kotlin-stdlib", version.ref = "kotlin" }
+fabricGradle = { module = "io.fabric.tools:gradle", version.ref = "fabric" }
+googleServicesGradle = { module = "com.google.gms:google-services", version.ref = "googleServices" }
+coreKtx = { module = "androidx.core:core-ktx", version = "1.3.0" }
+appcompat = { module = "androidx.appcompat:appcompat", version = "1.1.0" }
+recyclerview = { module = "androidx.recyclerview:recyclerview", version = "1.1.0" }
+cardview = { module = "androidx.cardview:cardview", version = "1.0.0" }
+palette = { module = "androidx.palette:palette", version = "1.0.0" }
+browser = { module = "androidx.browser:browser", version = "1.2.0" }
+material = { module = "com.google.android.material:material", version = "1.2.0-alpha06" }
+okio = { module = "com.squareup.okio:okio", version = "2.6.0" }
+retrofit = { module = "com.squareup.retrofit2:retrofit", version.ref = "retrofit" }
+retrofitSimpleXml = { module = "com.squareup.retrofit2:converter-simplexml", version.ref = "retrofit" }
+retrofitScalars = { module = "com.squareup.retrofit2:converter-scalars", version.ref = "retrofit" }
+retrofitRxJava = { module = "com.squareup.retrofit2:adapter-rxjava3", version.ref = "retrofit" }
+retrofitMoshi = { module = "com.squareup.retrofit2:converter-moshi", version.ref = "retrofit" }
+okhttp = { module = "com.squareup.okhttp3:okhttp", version.ref = "okhttp" }
+okhttpLogging = { module = "com.squareup.okhttp3:logging-interceptor", version.ref = "okhttp" }
+moshi = { module = "com.squareup.moshi:moshi", version.ref = "moshi" }
+moshiKotlin = { module = "com.squareup.moshi:moshi-kotlin", version.ref = "moshi" }
+moshiAdapters = { module = "com.squareup.moshi:moshi-adapters", version.ref = "moshi" }
+apolloRuntime = { module = "com.apollographql.apollo:apollo-runtime", version.ref = "apollo" }
+apolloRx = { module = "com.apollographql.apollo:apollo-rx3-support", version.ref = "apollo" }
+coil = { module = "io.coil-kt:coil", version = "0.11.0" }
+coilImageGetter = { module = "com.github.Commit451:CoilImageGetter", version = "1.1.0" }
+timber = { module = "com.jakewharton.timber:timber", version.ref = "timber" }
+threetenabp = { module = "com.jakewharton.threetenabp:threetenabp", version = "1.2.4" }
+eventbus = { module = "org.greenrobot:eventbus", version = "3.2.0" }
+rxjava = { module = "io.reactivex.rxjava3:rxjava", version = "3.0.4" }
+rxandroid = { module = "io.reactivex.rxjava3:rxandroid", version = "3.0.0" }
+rxkotlin = { module = "io.reactivex.rxjava3:rxkotlin", version = "3.0.0" }
+autodisposeAndroid = { module = "com.uber.autodispose2:autodispose-android", version.ref = "autodispose" }
+autodisposeLifecycle = { module = "com.uber.autodispose2:autodispose-androidx-lifecycle", version.ref = "autodispose" }
+elasticDragDismissLayout = { module = "com.github.Commit451:ElasticDragDismissLayout", version = "1.0.4" }
+adapterLayout = { module = "com.github.Commit451.AdapterLayout:adapterlayout", version.ref = "adapterLayout" }
+adapterFlowLayout = { module = "com.github.Commit451.AdapterLayout:adapterflowlayout", version.ref = "adapterLayout" }
+flowLayout = { module = "com.wefika:flowlayout", version = "0.4.1" }
+easel = { module = "com.github.Commit451:Easel", version = "3.1.0" }
+gimbal = { module = "com.github.Commit451:Gimbal", version = "3.0.0" }
+teleprinter = { module = "com.github.Commit451:Teleprinter", version = "3.0.0" }
+jounce = { module = "com.github.Commit451:Jounce", version = "1.0.2" }
+foregroundViews = { module = "com.github.Commit451:ForegroundViews", version = "2.5.0" }
+morphTransitions = { module = "com.github.Commit451:MorphTransitions", version = "2.0.0" }
+alakazam = { module = "com.github.Commit451:Alakazam", version = "2.1.0" }
+lift = { module = "com.github.Commit451:Lift", version = "2.0.1" }
+okyo = { module = "com.github.Commit451:okyo", version = "3.0.2" }
+aloy = { module = "com.github.Commit451:Aloy", version = "1.2.0" }
+addendum = { module = "com.github.Commit451.Addendum:addendum", version.ref = "addendum" }
+addendumRecyclerview = { module = "com.github.Commit451.Addendum:addendum-recyclerview", version.ref = "addendum" }
+addendumDesign = { module = "com.github.Commit451.Addendum:addendum-design", version.ref = "addendum" }
+photoView = { module = "com.github.chrisbanes:PhotoView", version = "2.3.0" }
+materialProgressBar = { module = "me.zhanghai.android.materialprogressbar:library", version = "1.6.1" }
+physicsLayout = { module = "com.github.Jawnnypoo:PhysicsLayout", version = "3.0.0" }
+materialLetterIcon = { module = "com.github.ivbaranov:materiallettericon", version = "0.2.3" }
+diffTextView = { module = "com.github.alorma:diff-textview", version = "1.1.0" }
+materialDateTimePicker = { module = "com.wdullaer:materialdatetimepicker", version = "4.2.3" }
+chromeCustomTabs = { module = "com.github.novoda:simple-chrome-custom-tabs", version = "0.1.6" }
+materialDialogsCore = { module = "com.afollestad.material-dialogs:core", version.ref = "materialDialogs" }
+materialDialogsCommons = { module = "com.afollestad.material-dialogs:commons", version.ref = "materialDialogs" }
+circleImageView = { module = "de.hdodenhof:circleimageview", version = "3.1.0" }
+emojiJava = { module = "com.vdurmont:emoji-java", version = "5.1.1" }
+easyImage = { module = "com.github.jkwiecien:EasyImage", version = "2.1.1" }
+commonmark = { module = "com.atlassian.commonmark:commonmark", version = "0.15.1" }
+firebaseCore = { module = "com.google.firebase:firebase-core", version = "17.4.1" }
+crashlytics = { module = "com.crashlytics.sdk.android:crashlytics", version.ref = "crashlytics" }
+leakcanary = { module = "com.squareup.leakcanary:leakcanary-android", version = "2.4" }
+junit = { module = "junit:junit", version = "4.13" }
+threetenbp = { module = "org.threeten:threetenbp", version = "1.4.4" }
+
+[plugins]
+androidApplication = { id = "com.android.application", version.ref = "agp" }
+androidLibrary = { id = "com.android.library", version.ref = "agp" }
+kotlinJvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlinParcelize = { id = "org.jetbrains.kotlin.plugin.parcelize", version.ref = "kotlin" }
+apollo = { id = "com.apollographql.apollo", version.ref = "apollo" }
+versions = { id = "com.github.ben-manes.versions", version.ref = "versionsPlugin" }

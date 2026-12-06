@@ -4,13 +4,14 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.FrameLayout
 import android.widget.Toast
 import com.commit451.gitlab.App
 import com.commit451.gitlab.R
 import com.commit451.gitlab.extension.with
 import com.commit451.gitlab.model.api.Project
 import com.commit451.gitlab.navigation.Navigator
-import kotlinx.android.synthetic.main.activity_loading.*
+import com.commit451.gitlab.view.LabCoatProgressView
 import timber.log.Timber
 
 /**
@@ -80,6 +81,12 @@ class LoadSomeInfoActivity : BaseActivity() {
             return intent
         }
     }
+
+    private val root: FrameLayout
+        get() = requireNotNull(findViewById<FrameLayout>(R.id.root))
+
+    private val progress: LabCoatProgressView
+        get() = requireNotNull(findViewById<LabCoatProgressView>(R.id.progress))
 
     private var loadType: Int = 0
 

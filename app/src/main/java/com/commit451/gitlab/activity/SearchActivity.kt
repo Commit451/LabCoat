@@ -4,12 +4,16 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.EditText
+import android.widget.ImageView
 import androidx.core.widget.addTextChangedListener
+import androidx.viewpager.widget.ViewPager
 import com.commit451.gitlab.R
 import com.commit451.gitlab.adapter.SearchPagerAdapter
 import com.commit451.jounce.Debouncer
 import com.commit451.teleprinter.Teleprinter
-import kotlinx.android.synthetic.main.activity_search.*
+import com.google.android.material.appbar.MaterialToolbar
+import com.google.android.material.tabs.TabLayout
 import timber.log.Timber
 
 
@@ -24,6 +28,21 @@ class SearchActivity : BaseActivity() {
             return Intent(context, SearchActivity::class.java)
         }
     }
+
+    private val toolbar: MaterialToolbar
+        get() = requireNotNull(findViewById<MaterialToolbar>(R.id.toolbar))
+
+    private val textSearch: EditText
+        get() = requireNotNull(findViewById<EditText>(R.id.textSearch))
+
+    private val buttonClear: ImageView
+        get() = requireNotNull(findViewById<ImageView>(R.id.buttonClear))
+
+    private val tabLayout: TabLayout
+        get() = requireNotNull(findViewById<TabLayout>(R.id.tabLayout))
+
+    private val viewPager: ViewPager
+        get() = requireNotNull(findViewById<ViewPager>(R.id.viewPager))
 
     private lateinit var adapterSearch: SearchPagerAdapter
     private lateinit var teleprinter: Teleprinter

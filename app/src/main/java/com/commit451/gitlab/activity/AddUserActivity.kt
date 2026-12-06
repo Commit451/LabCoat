@@ -4,8 +4,13 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.EditText
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.TextView
 import androidx.core.widget.addTextChangedListener
 import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.commit451.addendum.design.snackbar
 import com.commit451.alakazam.fadeOut
 import com.commit451.gitlab.App
@@ -18,11 +23,11 @@ import com.commit451.gitlab.extension.with
 import com.commit451.gitlab.model.api.Group
 import com.commit451.gitlab.model.api.User
 import com.commit451.gitlab.util.LoadHelper
+import com.commit451.gitlab.view.LabCoatSwipeRefreshLayout
 import com.commit451.gitlab.viewHolder.UserViewHolder
 import com.commit451.teleprinter.Teleprinter
+import com.google.android.material.appbar.MaterialToolbar
 import io.reactivex.rxjava3.core.Single
-import kotlinx.android.synthetic.main.activity_add_user.*
-import kotlinx.android.synthetic.main.activity_add_user.swipeRefreshLayout
 import retrofit2.HttpException
 import retrofit2.Response
 import timber.log.Timber
@@ -49,6 +54,27 @@ class AddUserActivity : MorphActivity() {
             return intent
         }
     }
+
+    private val root: LinearLayout
+        get() = requireNotNull(findViewById<LinearLayout>(R.id.root))
+
+    private val toolbar: MaterialToolbar
+        get() = requireNotNull(findViewById<MaterialToolbar>(R.id.toolbar))
+
+    private val textSearch: EditText
+        get() = requireNotNull(findViewById<EditText>(R.id.textSearch))
+
+    private val buttonClear: ImageView
+        get() = requireNotNull(findViewById<ImageView>(R.id.buttonClear))
+
+    private val swipeRefreshLayout: LabCoatSwipeRefreshLayout
+        get() = requireNotNull(findViewById<LabCoatSwipeRefreshLayout>(R.id.swipeRefreshLayout))
+
+    private val list: RecyclerView
+        get() = requireNotNull(findViewById<RecyclerView>(R.id.list))
+
+    private val textMessage: TextView
+        get() = requireNotNull(findViewById<TextView>(R.id.textMessage))
 
     private lateinit var adapter: BaseAdapter<User, UserViewHolder>
     private lateinit var loadHelper: LoadHelper<User>

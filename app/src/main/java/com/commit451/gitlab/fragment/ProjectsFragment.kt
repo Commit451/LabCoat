@@ -5,6 +5,8 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
+import androidx.recyclerview.widget.RecyclerView
 import com.commit451.gitlab.App
 import com.commit451.gitlab.R
 import com.commit451.gitlab.adapter.BaseAdapter
@@ -13,10 +15,9 @@ import com.commit451.gitlab.model.api.Group
 import com.commit451.gitlab.model.api.Project
 import com.commit451.gitlab.navigation.Navigator
 import com.commit451.gitlab.util.LoadHelper
+import com.commit451.gitlab.view.LabCoatSwipeRefreshLayout
 import com.commit451.gitlab.viewHolder.ProjectViewHolder
 import io.reactivex.rxjava3.core.Single
-import kotlinx.android.synthetic.main.fragment_projects.*
-import kotlinx.android.synthetic.main.fragment_projects.swipeRefreshLayout
 import retrofit2.Response
 
 class ProjectsFragment : BaseFragment() {
@@ -60,6 +61,15 @@ class ProjectsFragment : BaseFragment() {
             return fragment
         }
     }
+
+    private val swipeRefreshLayout: LabCoatSwipeRefreshLayout
+        get() = requireNotNull(requireView().findViewById<LabCoatSwipeRefreshLayout>(R.id.swipeRefreshLayout))
+
+    private val listProjects: RecyclerView
+        get() = requireNotNull(requireView().findViewById<RecyclerView>(R.id.listProjects))
+
+    private val textMessage: TextView
+        get() = requireNotNull(requireView().findViewById<TextView>(R.id.textMessage))
 
     private var mode: Int = 0
     private var query: String? = null

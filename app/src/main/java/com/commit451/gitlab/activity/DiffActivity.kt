@@ -4,6 +4,8 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.TextView
+import androidx.recyclerview.widget.RecyclerView
 import com.commit451.gitlab.App
 import com.commit451.gitlab.R
 import com.commit451.gitlab.adapter.DiffAdapter
@@ -11,7 +13,8 @@ import com.commit451.gitlab.extension.with
 import com.commit451.gitlab.model.api.Diff
 import com.commit451.gitlab.model.api.Project
 import com.commit451.gitlab.model.api.RepositoryCommit
-import kotlinx.android.synthetic.main.activity_diff.*
+import com.commit451.gitlab.view.LabCoatSwipeRefreshLayout
+import com.google.android.material.appbar.MaterialToolbar
 import timber.log.Timber
 
 /**
@@ -31,6 +34,18 @@ class DiffActivity : BaseActivity() {
             return intent
         }
     }
+
+    private val toolbar: MaterialToolbar
+        get() = requireNotNull(findViewById<MaterialToolbar>(R.id.toolbar))
+
+    private val swipeRefreshLayout: LabCoatSwipeRefreshLayout
+        get() = requireNotNull(findViewById<LabCoatSwipeRefreshLayout>(R.id.swipeRefreshLayout))
+
+    private val listDiff: RecyclerView
+        get() = requireNotNull(findViewById<RecyclerView>(R.id.listDiff))
+
+    private val textMessage: TextView
+        get() = requireNotNull(findViewById<TextView>(R.id.textMessage))
 
     private lateinit var adapterDiff: DiffAdapter
 

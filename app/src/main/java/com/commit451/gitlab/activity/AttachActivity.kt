@@ -8,16 +8,20 @@ import android.os.Bundle
 import android.view.View
 import android.view.ViewAnimationUtils
 import android.view.animation.AccelerateDecelerateInterpolator
+import android.widget.FrameLayout
+import android.widget.ImageView
+import android.widget.LinearLayout
 import com.commit451.gitlab.App
 import com.commit451.gitlab.R
 import com.commit451.gitlab.extension.toPart
 import com.commit451.gitlab.extension.with
 import com.commit451.gitlab.model.api.Project
-import kotlinx.android.synthetic.main.activity_attach.*
+import com.commit451.gitlab.view.LabCoatProgressView
+import com.google.android.material.card.MaterialCardView
+import java.io.File
 import pl.aprilapps.easyphotopicker.DefaultCallback
 import pl.aprilapps.easyphotopicker.EasyImage
 import timber.log.Timber
-import java.io.File
 
 /**
  * Attaches files
@@ -36,6 +40,27 @@ class AttachActivity : BaseActivity() {
             return intent
         }
     }
+
+    private val root: FrameLayout
+        get() = requireNotNull(findViewById<FrameLayout>(R.id.root))
+
+    private val card: MaterialCardView
+        get() = requireNotNull(findViewById<MaterialCardView>(R.id.card))
+
+    private val rootButtons: LinearLayout
+        get() = requireNotNull(findViewById<LinearLayout>(R.id.rootButtons))
+
+    private val buttonTakePhoto: ImageView
+        get() = requireNotNull(findViewById<ImageView>(R.id.buttonTakePhoto))
+
+    private val buttonChoosePhoto: ImageView
+        get() = requireNotNull(findViewById<ImageView>(R.id.buttonChoosePhoto))
+
+    private val buttonChooseFile: ImageView
+        get() = requireNotNull(findViewById<ImageView>(R.id.buttonChooseFile))
+
+    private val progress: LabCoatProgressView
+        get() = requireNotNull(findViewById<LabCoatProgressView>(R.id.progress))
 
     private var project: Project? = null
 

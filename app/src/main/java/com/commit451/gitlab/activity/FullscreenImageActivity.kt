@@ -8,7 +8,8 @@ import coil.api.load
 import com.commit451.gitlab.App
 import com.commit451.gitlab.R
 import com.commit451.gitlab.model.api.Project
-import kotlinx.android.synthetic.main.activity_fullscreen_image.*
+import com.github.chrisbanes.photoview.PhotoView
+import com.google.android.material.appbar.MaterialToolbar
 
 /**
  * A full-screen activity that opens the clicked images
@@ -27,6 +28,12 @@ class FullscreenImageActivity : BaseActivity() {
             return intent
         }
     }
+
+    private val photoView: PhotoView
+        get() = requireNotNull(findViewById<PhotoView>(R.id.photoView))
+
+    private val toolbar: MaterialToolbar
+        get() = requireNotNull(findViewById<MaterialToolbar>(R.id.toolbar))
 
     private lateinit var project: Project
 

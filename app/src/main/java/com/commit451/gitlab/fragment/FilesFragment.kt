@@ -7,7 +7,10 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.FrameLayout
+import android.widget.TextView
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.commit451.gitlab.App
 import com.commit451.gitlab.R
 import com.commit451.gitlab.activity.BaseActivity
@@ -22,11 +25,11 @@ import com.commit451.gitlab.model.api.Project
 import com.commit451.gitlab.model.api.RepositoryTreeObject
 import com.commit451.gitlab.navigation.Navigator
 import com.commit451.gitlab.util.IntentUtil
+import com.commit451.gitlab.view.LabCoatSwipeRefreshLayout
 import com.google.android.material.snackbar.Snackbar
-import kotlinx.android.synthetic.main.fragment_files.*
+import java.util.*
 import org.greenrobot.eventbus.Subscribe
 import timber.log.Timber
-import java.util.*
 
 class FilesFragment : BaseFragment() {
 
@@ -38,6 +41,21 @@ class FilesFragment : BaseFragment() {
             return FilesFragment()
         }
     }
+
+    private val root: FrameLayout
+        get() = requireNotNull(requireView().findViewById<FrameLayout>(R.id.root))
+
+    private val listBreadcrumbs: RecyclerView
+        get() = requireNotNull(requireView().findViewById<RecyclerView>(R.id.listBreadcrumbs))
+
+    private val swipeRefreshLayout: LabCoatSwipeRefreshLayout
+        get() = requireNotNull(requireView().findViewById<LabCoatSwipeRefreshLayout>(R.id.swipeRefreshLayout))
+
+    private val list: RecyclerView
+        get() = requireNotNull(requireView().findViewById<RecyclerView>(R.id.list))
+
+    private val textMessage: TextView
+        get() = requireNotNull(requireView().findViewById<TextView>(R.id.textMessage))
 
     private lateinit var adapterFiles: FileAdapter
     private lateinit var adapterBreadcrumb: BreadcrumbAdapter

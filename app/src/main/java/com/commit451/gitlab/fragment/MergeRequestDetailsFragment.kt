@@ -4,8 +4,12 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.TextView
 import coil.api.load
 import coil.transform.CircleCropTransformation
+import com.commit451.adapterflowlayout.AdapterFlowLayout
 import com.commit451.gitlab.App
 import com.commit451.gitlab.R
 import com.commit451.gitlab.adapter.IssueLabelsAdapter
@@ -17,7 +21,6 @@ import com.commit451.gitlab.util.DateUtil
 import com.commit451.gitlab.util.ImageUtil
 import com.commit451.gitlab.util.InternalLinkMovementMethod
 import com.commit451.gitlab.viewHolder.IssueLabelViewHolder
-import kotlinx.android.synthetic.main.fragment_issue_details.*
 import org.greenrobot.eventbus.Subscribe
 
 /**
@@ -39,6 +42,24 @@ class MergeRequestDetailsFragment : BaseFragment() {
             return fragment
         }
     }
+
+    private val textDescription: TextView
+        get() = requireNotNull(requireView().findViewById<TextView>(R.id.textDescription))
+
+    private val imageAuthor: ImageView
+        get() = requireNotNull(requireView().findViewById<ImageView>(R.id.imageAuthor))
+
+    private val textAuthor: TextView
+        get() = requireNotNull(requireView().findViewById<TextView>(R.id.textAuthor))
+
+    private val rootMilestone: LinearLayout
+        get() = requireNotNull(requireView().findViewById<LinearLayout>(R.id.rootMilestone))
+
+    private val textMilestone: TextView
+        get() = requireNotNull(requireView().findViewById<TextView>(R.id.textMilestone))
+
+    private val listLabels: AdapterFlowLayout
+        get() = requireNotNull(requireView().findViewById<AdapterFlowLayout>(R.id.listLabels))
 
     private lateinit var adapterLabels: IssueLabelsAdapter
 

@@ -5,12 +5,15 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.widget.Toolbar
 import androidx.core.view.GravityCompat
+import androidx.drawerlayout.widget.DrawerLayout
+import androidx.viewpager.widget.ViewPager
 import com.commit451.gitlab.App
 import com.commit451.gitlab.R
 import com.commit451.gitlab.adapter.ProjectsPagerAdapter
 import com.commit451.gitlab.event.CloseDrawerEvent
 import com.commit451.gitlab.navigation.Navigator
-import kotlinx.android.synthetic.main.activity_projects.*
+import com.google.android.material.appbar.MaterialToolbar
+import com.google.android.material.tabs.TabLayout
 import org.greenrobot.eventbus.Subscribe
 
 /**
@@ -24,6 +27,18 @@ class ProjectsActivity : BaseActivity() {
             return Intent(context, ProjectsActivity::class.java)
         }
     }
+
+    private val drawerLayout: DrawerLayout
+        get() = requireNotNull(findViewById<DrawerLayout>(R.id.drawerLayout))
+
+    private val toolbar: MaterialToolbar
+        get() = requireNotNull(findViewById<MaterialToolbar>(R.id.toolbar))
+
+    private val tabLayout: TabLayout
+        get() = requireNotNull(findViewById<TabLayout>(R.id.tabLayout))
+
+    private val viewPager: ViewPager
+        get() = requireNotNull(findViewById<ViewPager>(R.id.viewPager))
 
     private val onMenuItemClickListener = Toolbar.OnMenuItemClickListener { item ->
         when (item.itemId) {

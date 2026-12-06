@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
+import android.widget.ImageView
 import androidx.palette.graphics.Palette
 import coil.api.load
 import com.commit451.addendum.themeAttrColor
@@ -16,7 +17,8 @@ import com.commit451.gitlab.fragment.FeedFragment
 import com.commit451.gitlab.image.PaletteImageViewTarget
 import com.commit451.gitlab.model.api.User
 import com.commit451.gitlab.util.ImageUtil
-import kotlinx.android.synthetic.main.activity_user.*
+import com.google.android.material.appbar.CollapsingToolbarLayout
+import com.google.android.material.appbar.MaterialToolbar
 
 /**
  * User activity, which shows the user!
@@ -33,6 +35,15 @@ class UserActivity : BaseActivity() {
             return intent
         }
     }
+
+    private val collapsingToolbarLayout: CollapsingToolbarLayout
+        get() = requireNotNull(findViewById<CollapsingToolbarLayout>(R.id.collapsingToolbarLayout))
+
+    private val backdrop: ImageView
+        get() = requireNotNull(findViewById<ImageView>(R.id.backdrop))
+
+    private val toolbar: MaterialToolbar
+        get() = requireNotNull(findViewById<MaterialToolbar>(R.id.toolbar))
 
     private lateinit var user: User
 

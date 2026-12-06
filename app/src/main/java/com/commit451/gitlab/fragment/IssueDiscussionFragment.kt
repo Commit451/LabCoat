@@ -6,6 +6,8 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.FrameLayout
+import android.widget.TextView
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -24,12 +26,11 @@ import com.commit451.gitlab.model.api.Note
 import com.commit451.gitlab.model.api.Project
 import com.commit451.gitlab.navigation.TransitionFactory
 import com.commit451.gitlab.util.LoadHelper
+import com.commit451.gitlab.view.LabCoatSwipeRefreshLayout
 import com.commit451.gitlab.view.SendMessageView
 import com.commit451.gitlab.viewHolder.NoteViewHolder
 import com.commit451.teleprinter.Teleprinter
 import com.google.android.material.snackbar.Snackbar
-import kotlinx.android.synthetic.main.fragment_issue_discussion.*
-import kotlinx.android.synthetic.main.progress_fullscreen.*
 import org.greenrobot.eventbus.Subscribe
 import timber.log.Timber
 
@@ -54,6 +55,24 @@ class IssueDiscussionFragment : BaseFragment() {
             return fragment
         }
     }
+
+    private val root: FrameLayout
+        get() = requireNotNull(requireView().findViewById<FrameLayout>(R.id.root))
+
+    private val swipeRefreshLayout: LabCoatSwipeRefreshLayout
+        get() = requireNotNull(requireView().findViewById<LabCoatSwipeRefreshLayout>(R.id.swipeRefreshLayout))
+
+    private val listNotes: RecyclerView
+        get() = requireNotNull(requireView().findViewById<RecyclerView>(R.id.listNotes))
+
+    private val sendMessageView: SendMessageView
+        get() = requireNotNull(requireView().findViewById<SendMessageView>(R.id.sendMessageView))
+
+    private val textMessage: TextView
+        get() = requireNotNull(requireView().findViewById<TextView>(R.id.textMessage))
+
+    private val fullscreenProgress: FrameLayout
+        get() = requireNotNull(requireView().findViewById<FrameLayout>(R.id.fullscreenProgress))
 
     private lateinit var adapter: BaseAdapter<Note, NoteViewHolder>
     private lateinit var loadHelper: LoadHelper<Note>

@@ -4,6 +4,8 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.FrameLayout
+import android.widget.TextView
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -20,10 +22,11 @@ import com.commit451.gitlab.extension.with
 import com.commit451.gitlab.model.api.Project
 import com.commit451.gitlab.model.api.User
 import com.commit451.gitlab.navigation.Navigator
+import com.commit451.gitlab.view.LabCoatSwipeRefreshLayout
 import com.commit451.gitlab.viewHolder.ProjectMemberViewHolder
+import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.google.android.material.snackbar.Snackbar
 import io.reactivex.rxjava3.core.Single
-import kotlinx.android.synthetic.main.fragment_members.*
 import org.greenrobot.eventbus.Subscribe
 import retrofit2.Response
 import timber.log.Timber
@@ -36,6 +39,21 @@ class ProjectMembersFragment : BaseFragment() {
             return ProjectMembersFragment()
         }
     }
+
+    private val root: FrameLayout
+        get() = requireNotNull(requireView().findViewById<FrameLayout>(R.id.root))
+
+    private val swipeRefreshLayout: LabCoatSwipeRefreshLayout
+        get() = requireNotNull(requireView().findViewById<LabCoatSwipeRefreshLayout>(R.id.swipeRefreshLayout))
+
+    private val listMembers: RecyclerView
+        get() = requireNotNull(requireView().findViewById<RecyclerView>(R.id.listMembers))
+
+    private val textMessage: TextView
+        get() = requireNotNull(requireView().findViewById<TextView>(R.id.textMessage))
+
+    private val buttonAddUser: FloatingActionButton
+        get() = requireNotNull(requireView().findViewById<FloatingActionButton>(R.id.buttonAddUser))
 
     private lateinit var adapterProjectMembers: ProjectMembersAdapter
     private lateinit var layoutManagerMembers: GridLayoutManager

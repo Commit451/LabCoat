@@ -7,7 +7,10 @@ import android.net.Uri
 import android.os.Bundle
 import android.text.method.LinkMovementMethod
 import android.view.View
+import android.widget.FrameLayout
+import android.widget.ImageView
 import android.widget.TextView
+import androidx.coordinatorlayout.widget.CoordinatorLayout
 import com.afollestad.materialdialogs.MaterialDialog
 import com.commit451.gitlab.App
 import com.commit451.gitlab.BuildConfig
@@ -32,9 +35,16 @@ import com.commit451.gitlab.ssl.X509CertificateException
 import com.commit451.gitlab.ssl.X509Util
 import com.commit451.gitlab.util.IntentUtil
 import com.commit451.teleprinter.Teleprinter
+import com.google.android.material.appbar.MaterialToolbar
+import com.google.android.material.button.MaterialButton
 import com.google.android.material.snackbar.Snackbar
-import kotlinx.android.synthetic.main.activity_login.*
-import kotlinx.android.synthetic.main.progress_fullscreen.*
+import com.google.android.material.textfield.TextInputEditText
+import com.google.android.material.textfield.TextInputLayout
+import java.io.IOException
+import java.util.*
+import java.util.regex.Pattern
+import javax.net.ssl.SSLHandshakeException
+import javax.net.ssl.SSLPeerUnverifiedException
 import okhttp3.Credentials
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.OkHttpClient
@@ -42,11 +52,6 @@ import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.HttpException
 import retrofit2.Response
 import timber.log.Timber
-import java.io.IOException
-import java.util.*
-import java.util.regex.Pattern
-import javax.net.ssl.SSLHandshakeException
-import javax.net.ssl.SSLPeerUnverifiedException
 
 class LoginActivity : BaseActivity() {
 
@@ -64,6 +69,30 @@ class LoginActivity : BaseActivity() {
             return intent
         }
     }
+
+    private val root: CoordinatorLayout
+        get() = requireNotNull(findViewById<CoordinatorLayout>(R.id.root))
+
+    private val toolbar: MaterialToolbar
+        get() = requireNotNull(findViewById<MaterialToolbar>(R.id.toolbar))
+
+    private val textInputLayoutUrl: TextInputLayout
+        get() = requireNotNull(findViewById<TextInputLayout>(R.id.textInputLayoutUrl))
+
+    private val textInputLayoutToken: TextInputLayout
+        get() = requireNotNull(findViewById<TextInputLayout>(R.id.textInputLayoutToken))
+
+    private val textToken: TextInputEditText
+        get() = requireNotNull(findViewById<TextInputEditText>(R.id.textToken))
+
+    private val buttonInfo: ImageView
+        get() = requireNotNull(findViewById<ImageView>(R.id.buttonInfo))
+
+    private val buttonLogin: MaterialButton
+        get() = requireNotNull(findViewById<MaterialButton>(R.id.buttonLogin))
+
+    private val fullscreenProgress: FrameLayout
+        get() = requireNotNull(findViewById<FrameLayout>(R.id.fullscreenProgress))
 
     private lateinit var teleprinter: Teleprinter
 

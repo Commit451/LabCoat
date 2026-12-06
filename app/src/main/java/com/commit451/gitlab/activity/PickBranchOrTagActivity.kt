@@ -3,11 +3,13 @@ package com.commit451.gitlab.activity
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.widget.FrameLayout
 import androidx.appcompat.app.AppCompatActivity
+import androidx.viewpager.widget.ViewPager
 import com.commit451.gitlab.R
 import com.commit451.gitlab.adapter.PickBranchOrTagPagerAdapter
 import com.commit451.gitlab.model.Ref
-import kotlinx.android.synthetic.main.activity_pick_branch_or_tag.*
+import com.google.android.material.tabs.TabLayout
 
 /**
  * Intermediate activity when deep linking to another activity and things need to load
@@ -28,6 +30,15 @@ class PickBranchOrTagActivity : AppCompatActivity() {
             return intent
         }
     }
+
+    private val root: FrameLayout
+        get() = requireNotNull(findViewById<FrameLayout>(R.id.root))
+
+    private val tabLayout: TabLayout
+        get() = requireNotNull(findViewById<TabLayout>(R.id.tabLayout))
+
+    private val viewPager: ViewPager
+        get() = requireNotNull(findViewById<ViewPager>(R.id.viewPager))
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

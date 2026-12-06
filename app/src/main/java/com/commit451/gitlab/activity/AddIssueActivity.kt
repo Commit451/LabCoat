@@ -5,8 +5,14 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.FrameLayout
+import android.widget.LinearLayout
+import android.widget.Spinner
+import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.Toolbar
+import androidx.coordinatorlayout.widget.CoordinatorLayout
+import com.commit451.adapterflowlayout.AdapterFlowLayout
 import com.commit451.addendum.design.snackbar
 import com.commit451.gitlab.App
 import com.commit451.gitlab.R
@@ -21,13 +27,16 @@ import com.commit451.gitlab.extension.mapResponseSuccess
 import com.commit451.gitlab.extension.with
 import com.commit451.gitlab.model.api.*
 import com.commit451.gitlab.navigation.Navigator
+import com.commit451.gitlab.view.LabCoatProgressView
 import com.commit451.teleprinter.Teleprinter
+import com.google.android.material.appbar.MaterialToolbar
+import com.google.android.material.checkbox.MaterialCheckBox
 import com.google.android.material.snackbar.Snackbar
+import com.google.android.material.textfield.TextInputEditText
+import com.google.android.material.textfield.TextInputLayout
 import io.reactivex.rxjava3.core.Single
-import kotlinx.android.synthetic.main.activity_add_issue.*
-import kotlinx.android.synthetic.main.progress_fullscreen.*
-import timber.log.Timber
 import java.util.*
+import timber.log.Timber
 
 /**
  * Activity to input new issues, but not really a dialog at all wink wink
@@ -49,6 +58,51 @@ class AddIssueActivity : MorphActivity() {
             return intent
         }
     }
+
+    private val root: CoordinatorLayout
+        get() = requireNotNull(findViewById<CoordinatorLayout>(R.id.root))
+
+    private val toolbar: MaterialToolbar
+        get() = requireNotNull(findViewById<MaterialToolbar>(R.id.toolbar))
+
+    private val textInputLayoutTitle: TextInputLayout
+        get() = requireNotNull(findViewById<TextInputLayout>(R.id.textInputLayoutTitle))
+
+    private val textDescription: TextInputEditText
+        get() = requireNotNull(findViewById<TextInputEditText>(R.id.textDescription))
+
+    private val checkConfidential: MaterialCheckBox
+        get() = requireNotNull(findViewById<MaterialCheckBox>(R.id.checkConfidential))
+
+    private val progressAssignee: LabCoatProgressView
+        get() = requireNotNull(findViewById<LabCoatProgressView>(R.id.progressAssignee))
+
+    private val spinnerAssignee: Spinner
+        get() = requireNotNull(findViewById<Spinner>(R.id.spinnerAssignee))
+
+    private val progressMilestone: LabCoatProgressView
+        get() = requireNotNull(findViewById<LabCoatProgressView>(R.id.progressMilestone))
+
+    private val spinnerMilestone: Spinner
+        get() = requireNotNull(findViewById<Spinner>(R.id.spinnerMilestone))
+
+    private val textLabel: TextView
+        get() = requireNotNull(findViewById<TextView>(R.id.textLabel))
+
+    private val progressLabels: LabCoatProgressView
+        get() = requireNotNull(findViewById<LabCoatProgressView>(R.id.progressLabels))
+
+    private val rootAddLabels: LinearLayout
+        get() = requireNotNull(findViewById<LinearLayout>(R.id.rootAddLabels))
+
+    private val listLabels: AdapterFlowLayout
+        get() = requireNotNull(findViewById<AdapterFlowLayout>(R.id.listLabels))
+
+    private val textAddLabels: TextView
+        get() = requireNotNull(findViewById<TextView>(R.id.textAddLabels))
+
+    private val fullscreenProgress: FrameLayout
+        get() = requireNotNull(findViewById<FrameLayout>(R.id.fullscreenProgress))
 
     private lateinit var adapterLabels: AddIssueLabelAdapter
     private lateinit var teleprinter: Teleprinter

@@ -1,23 +1,25 @@
-import org.jetbrains.kotlin.config.KotlinCompilerVersion
+import com.apollographql.apollo.gradle.internal.ApolloGenerateSourcesTask
 
 plugins {
-    id("com.android.application")
-    id("kotlin-android")
-    id("kotlin-android-extensions")
-    id("com.apollographql.apollo")
-    id("io.fabric") apply false
-    id("com.google.gms.google-services") apply false
+    alias(libs.plugins.androidApplication)
+    alias(libs.plugins.kotlinParcelize)
 }
 
 android {
-    compileSdkVersion(29)
+    namespace = "com.commit451.gitlab"
+    compileSdk = libs.versions.compileSdk.get().toInt()
+
     defaultConfig {
         applicationId = "com.commit451.gitlab"
-        minSdkVersion(21)
-        targetSdkVersion(29)
+        minSdk = libs.versions.minSdk.get().toInt()
+        targetSdk = libs.versions.targetSdk.get().toInt()
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         versionCode = BuildHelper.appVersionCode()
         versionName = BuildHelper.appVersionName()
+    }
+
+    buildFeatures {
+        buildConfig = true
     }
 
     compileOptions {
@@ -38,152 +40,148 @@ android {
         getByName("release") {
             isMinifyEnabled = true
             isShrinkResources = true
-            proguardFiles("proguard-rules.pro", getDefaultProguardFile("proguard-android.txt"))
+            proguardFiles("proguard-rules.pro", getDefaultProguardFile("proguard-android-optimize.txt"))
             signingConfig = signingConfigs.getByName("release")
         }
         getByName("debug") {
             isMinifyEnabled = false
             isShrinkResources = false
-            proguardFiles("proguard-rules.pro", getDefaultProguardFile("proguard-android.txt"))
+            proguardFiles("proguard-rules.pro", getDefaultProguardFile("proguard-android-optimize.txt"))
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
         }
     }
 }
 
-tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile> {
-    kotlinOptions {
-        jvmTarget = "1.8"
+// Apollo 2's Android plugin uses the removed applicationVariants API. Keep its
+// exact generator and defaults, but wire its Java output through AGP's public API.
+val generateApolloSources = tasks.register<ApolloGenerateSourcesTask>("generateApolloSources") {
+    graphqlFiles.from(fileTree("src/main/graphql") { include("**/*.graphql") })
+    schemaFile.set(layout.projectDirectory.file("src/main/graphql/com.commit451.gitlab/schema.json"))
+    rootFolders.set(listOf("src/main/graphql"))
+    outputDir.set(layout.buildDirectory.dir("generated/source/apollo/main"))
+}
+
+androidComponents {
+    onVariants { variant ->
+        variant.sources.java?.addGeneratedSourceDirectory(generateApolloSources) { it.outputDir }
     }
 }
 
-apply { from("experimental.gradle") }
-
-val retrofitVersion = "2.9.0"
-val okHttpVersion = "4.7.2"
-
-val adapterLayout = "1.2.0"
-val materialDialogsVersion = "0.9.6.0"
-val addendumVersion = "2.1.1"
-val moshiVersion = "1.9.3"
-val autodisposeVersion = "2.0.0"
-
 dependencies {
-    implementation(kotlin("stdlib-jdk7", KotlinCompilerVersion.VERSION))
+    implementation(libs.kotlinStdlib)
 
-    implementation("androidx.core:core-ktx:1.3.0")
+    implementation(libs.coreKtx)
 
-    implementation("androidx.appcompat:appcompat:1.1.0")
-    implementation("androidx.recyclerview:recyclerview:1.1.0")
-    implementation("androidx.cardview:cardview:1.0.0")
-    implementation("androidx.palette:palette:1.0.0")
-    implementation("androidx.browser:browser:1.2.0")
+    implementation(libs.appcompat)
+    implementation(libs.recyclerview)
+    implementation(libs.cardview)
+    implementation(libs.palette)
+    implementation(libs.browser)
 
-    implementation("com.google.android.material:material:1.2.0-alpha06")
+    implementation(libs.material)
 
-    implementation("com.squareup.okio:okio:2.6.0")
-    implementation("com.squareup.retrofit2:retrofit:$retrofitVersion")
-    implementation("com.squareup.retrofit2:converter-simplexml:$retrofitVersion") {
+    implementation(libs.okio)
+    implementation(libs.retrofit)
+    implementation(libs.retrofitSimpleXml) {
         exclude(group = "xpp3", module = "xpp3")
         exclude(group = "stax", module = "stax-api")
         exclude(group = "stax", module = "stax")
     }
-    implementation("com.squareup.retrofit2:converter-scalars:$retrofitVersion")
-    implementation("com.squareup.retrofit2:adapter-rxjava3:$retrofitVersion")
-    implementation("com.squareup.retrofit2:converter-moshi:$retrofitVersion")
-    implementation("com.squareup.okhttp3:okhttp:$okHttpVersion")
-    implementation("com.squareup.okhttp3:logging-interceptor:$okHttpVersion")
-    implementation("com.squareup.moshi:moshi:$moshiVersion")
-    implementation("com.squareup.moshi:moshi-kotlin:$moshiVersion")
-    implementation("com.squareup.moshi:moshi-adapters:$moshiVersion")
+    implementation(libs.retrofitScalars)
+    implementation(libs.retrofitRxJava)
+    implementation(libs.retrofitMoshi)
+    implementation(libs.okhttp)
+    implementation(libs.okhttpLogging)
+    implementation(libs.moshi)
+    implementation(libs.moshiKotlin)
+    implementation(libs.moshiAdapters)
 
-    val apolloVersion = "2.2.0"
-    implementation("com.apollographql.apollo:apollo-runtime:$apolloVersion")
-    implementation("com.apollographql.apollo:apollo-rx3-support:$apolloVersion")
+    implementation(libs.apolloRuntime)
+    implementation(libs.apolloRx)
 
-    implementation("io.coil-kt:coil:0.11.0")
-    implementation("com.github.Commit451:CoilImageGetter:1.1.0")
+    implementation(libs.coil)
+    implementation(libs.coilImageGetter)
 
-    implementation("com.jakewharton.timber:timber:4.7.1")
-    implementation("com.jakewharton.threetenabp:threetenabp:1.2.4")
+    implementation(libs.timber)
+    implementation(libs.threetenabp)
 
-    implementation("org.greenrobot:eventbus:3.2.0")
+    implementation(libs.eventbus)
 
-    implementation("io.reactivex.rxjava3:rxjava:3.0.4")
-    implementation("io.reactivex.rxjava3:rxandroid:3.0.0")
-    implementation("io.reactivex.rxjava3:rxkotlin:3.0.0")
+    implementation(libs.rxjava)
+    implementation(libs.rxandroid)
+    implementation(libs.rxkotlin)
 
-    implementation("com.uber.autodispose2:autodispose-android:$autodisposeVersion")
-    implementation("com.uber.autodispose2:autodispose-androidx-lifecycle:$autodisposeVersion")
+    implementation(libs.autodisposeAndroid)
+    implementation(libs.autodisposeLifecycle)
 
-    implementation("com.github.Commit451:ElasticDragDismissLayout:1.0.4")
-    implementation("com.github.Commit451.AdapterLayout:adapterlayout:$adapterLayout")
-    implementation("com.github.Commit451.AdapterLayout:adapterflowlayout:$adapterLayout") {
+    implementation(libs.elasticDragDismissLayout)
+    implementation(libs.adapterLayout)
+    implementation(libs.adapterFlowLayout) {
         exclude(group = "com.wefika", module = "flowlayout")
     }
     //https://github.com/blazsolar/FlowLayout/issues/31
-    implementation("com.wefika:flowlayout:0.4.1") {
+    implementation(libs.flowLayout) {
         exclude(group = "com.intellij", module = "annotations")
     }
-    implementation("com.github.Commit451:Easel:3.1.0")
-    implementation("com.github.Commit451:Gimbal:3.0.0")
-    implementation("com.github.Commit451:Teleprinter:3.0.0")
-    implementation("com.github.Commit451:Jounce:1.0.2")
-    implementation("com.github.Commit451:ForegroundViews:2.5.0")
-    implementation("com.github.Commit451:MorphTransitions:2.0.0")
-    implementation("com.github.Commit451:Alakazam:2.1.0")
-    implementation("com.github.Commit451:Lift:2.0.1")
-    implementation("com.github.Commit451:okyo:3.0.2")
-    implementation("com.github.Commit451:Aloy:1.2.0")
-    implementation("com.github.Commit451.Addendum:addendum:$addendumVersion")
-    implementation("com.github.Commit451.Addendum:addendum-recyclerview:$addendumVersion")
-    implementation("com.github.Commit451.Addendum:addendum-design:$addendumVersion")
+    implementation(libs.easel)
+    implementation(libs.gimbal)
+    implementation(libs.teleprinter)
+    implementation(libs.jounce)
+    implementation(libs.foregroundViews)
+    implementation(libs.morphTransitions)
+    implementation(libs.alakazam)
+    implementation(libs.lift)
+    implementation(libs.okyo)
+    implementation(libs.aloy)
+    implementation(libs.addendum)
+    implementation(libs.addendumRecyclerview)
+    implementation(libs.addendumDesign)
 
-    implementation("com.github.chrisbanes:PhotoView:2.3.0")
+    implementation(libs.photoView)
 
-    implementation("me.zhanghai.android.materialprogressbar:library:1.6.1")
+    implementation(libs.materialProgressBar)
 
-    implementation("com.github.Jawnnypoo:PhysicsLayout:3.0.0")
+    implementation(libs.physicsLayout)
 
-    implementation("com.github.ivbaranov:materiallettericon:0.2.3")
+    implementation(libs.materialLetterIcon)
 
-    implementation("com.github.alorma:diff-textview:1.1.0") {
-        @Suppress("UnstableApiUsage")
+    implementation(libs.diffTextView) {
         because("Don't upgrade this. Anything above it is bad. Will cause crashes")
     }
 
-    implementation("com.wdullaer:materialdatetimepicker:4.2.3")
+    implementation(libs.materialDateTimePicker)
 
-    implementation("com.github.novoda:simple-chrome-custom-tabs:0.1.6")
+    implementation(libs.chromeCustomTabs)
 
-    implementation("com.afollestad.material-dialogs:core:$materialDialogsVersion")
-    implementation("com.afollestad.material-dialogs:commons:$materialDialogsVersion")
+    implementation(libs.materialDialogsCore)
+    implementation(libs.materialDialogsCommons)
 
-    implementation("de.hdodenhof:circleimageview:3.1.0")
+    implementation(libs.circleImageView)
 
-    implementation("com.vdurmont:emoji-java:5.1.1") {
+    implementation(libs.emojiJava) {
         exclude(group = "org.json", module = "json")
     }
 
-    implementation("com.github.jkwiecien:EasyImage:2.1.1")
+    implementation(libs.easyImage)
 
-    implementation("com.atlassian.commonmark:commonmark:0.15.1")
+    implementation(libs.commonmark)
 
     implementation(project(":firebaseshim"))
     if (BuildHelper.firebaseEnabled(project)) {
-        implementation("com.google.firebase:firebase-core:17.4.1")
-        implementation("com.crashlytics.sdk.android:crashlytics:2.10.1")
+        implementation(libs.firebaseCore)
+        implementation(libs.crashlytics)
     }
 
-    debugImplementation("com.squareup.leakcanary:leakcanary-android:2.4")
+    debugImplementation(libs.leakcanary)
 
-    testImplementation("junit:junit:4.13")
-    testImplementation("org.threeten:threetenbp:1.4.4") {
+    testImplementation(libs.junit)
+    testImplementation(libs.threetenbp) {
         exclude(group = "com.jakewharton.threetenabp", module = "threetenabp")
     }
 }
 
 if (BuildHelper.firebaseEnabled(project)) {
-    apply(mapOf("plugin" to "com.google.gms.google-services"))
-    apply(mapOf("plugin" to "io.fabric"))
+    apply(plugin = "com.google.gms.google-services")
+    apply(plugin = "io.fabric")
 }

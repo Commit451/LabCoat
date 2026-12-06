@@ -1,0 +1,45 @@
+name: PR validation
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-validation-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    name: Android build, tests and release lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          validate-wrappers: true
+          cache-read-only: true
+          dependency-graph: disabled
+      - name: Build debug, run unit tests and lint release
+        run: ./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintRelease :firebaseshim:assemble :firebaseshim:testDebugUnitTest :firebaseshim:lintRelease --continue --stacktrace --warning-mode all
+      - name: Retain test and lint reports
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: verification-reports
+          path: |
+            app/build/reports/
+            app/build/test-results/
+            firebaseshim/build/reports/
+            firebaseshim/build/test-results/
+          if-no-files-found: warn
+          retention-days: 7

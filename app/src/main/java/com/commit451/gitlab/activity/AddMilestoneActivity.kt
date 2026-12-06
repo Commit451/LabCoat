@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.FrameLayout
 import androidx.appcompat.widget.Toolbar
 import com.commit451.addendum.design.snackbar
 import com.commit451.addendum.themeAttrColor
@@ -16,12 +17,14 @@ import com.commit451.gitlab.extension.checkValid
 import com.commit451.gitlab.extension.with
 import com.commit451.gitlab.model.api.Milestone
 import com.commit451.teleprinter.Teleprinter
+import com.google.android.material.appbar.MaterialToolbar
+import com.google.android.material.button.MaterialButton
+import com.google.android.material.textfield.TextInputEditText
+import com.google.android.material.textfield.TextInputLayout
 import com.wdullaer.materialdatetimepicker.date.DatePickerDialog
 import io.reactivex.rxjava3.core.Single
-import kotlinx.android.synthetic.main.activity_add_milestone.*
-import kotlinx.android.synthetic.main.progress_fullscreen.*
-import timber.log.Timber
 import java.util.*
+import timber.log.Timber
 
 class AddMilestoneActivity : MorphActivity() {
 
@@ -40,6 +43,27 @@ class AddMilestoneActivity : MorphActivity() {
             return intent
         }
     }
+
+    private val root: FrameLayout
+        get() = requireNotNull(findViewById<FrameLayout>(R.id.root))
+
+    private val toolbar: MaterialToolbar
+        get() = requireNotNull(findViewById<MaterialToolbar>(R.id.toolbar))
+
+    private val textInputLayoutTitle: TextInputLayout
+        get() = requireNotNull(findViewById<TextInputLayout>(R.id.textInputLayoutTitle))
+
+    private val textTitle: TextInputEditText
+        get() = requireNotNull(findViewById<TextInputEditText>(R.id.textTitle))
+
+    private val textDescription: TextInputEditText
+        get() = requireNotNull(findViewById<TextInputEditText>(R.id.textDescription))
+
+    private val buttonDueDate: MaterialButton
+        get() = requireNotNull(findViewById<MaterialButton>(R.id.buttonDueDate))
+
+    private val fullscreenProgress: FrameLayout
+        get() = requireNotNull(findViewById<FrameLayout>(R.id.fullscreenProgress))
 
     lateinit var teleprinter: Teleprinter
 

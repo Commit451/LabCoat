@@ -3,15 +3,26 @@ package com.commit451.gitlab.view
 import android.content.Context
 import android.util.AttributeSet
 import android.view.View
+import android.widget.EditText
+import android.widget.ImageView
 import android.widget.LinearLayout
 import com.commit451.addendum.themeAttrColor
 import com.commit451.gitlab.R
-import kotlinx.android.synthetic.main.view_send_message.view.*
+import com.google.android.material.floatingactionbutton.FloatingActionButton
 
 /**
  * View that show UI for sending a message
  */
 class SendMessageView : LinearLayout {
+
+    private val buttonAttach: ImageView
+        get() = requireNotNull(findViewById<ImageView>(R.id.buttonAttach))
+
+    private val textNote: EditText
+        get() = requireNotNull(findViewById<EditText>(R.id.textNote))
+
+    private val buttonSend: FloatingActionButton
+        get() = requireNotNull(findViewById<FloatingActionButton>(R.id.buttonSend))
 
     var callback: Callback? = null
 

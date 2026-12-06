@@ -5,12 +5,13 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import androidx.core.view.GravityCompat
+import androidx.drawerlayout.widget.DrawerLayout
 import com.commit451.gitlab.App
 import com.commit451.gitlab.R
 import com.commit451.gitlab.data.Prefs
 import com.commit451.gitlab.event.CloseDrawerEvent
 import com.commit451.gitlab.fragment.FeedFragment
-import kotlinx.android.synthetic.main.activity_activity.*
+import com.google.android.material.appbar.MaterialToolbar
 import org.greenrobot.eventbus.Subscribe
 import timber.log.Timber
 
@@ -27,6 +28,12 @@ class ActivityActivity : BaseActivity() {
             return Intent(context, ActivityActivity::class.java)
         }
     }
+
+    private val drawerLayout: DrawerLayout
+        get() = requireNotNull(findViewById<DrawerLayout>(R.id.drawerLayout))
+
+    private val toolbar: MaterialToolbar
+        get() = requireNotNull(findViewById<MaterialToolbar>(R.id.toolbar))
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

@@ -4,6 +4,8 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.LinearLayout
+import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import com.commit451.gitlab.App
 import com.commit451.gitlab.R
@@ -14,12 +16,12 @@ import com.commit451.gitlab.model.api.Project
 import com.commit451.gitlab.model.api.RepositoryFile
 import com.commit451.gitlab.navigation.Navigator
 import com.commit451.gitlab.util.InternalLinkMovementMethod
+import com.commit451.gitlab.view.LabCoatSwipeRefreshLayout
 import com.google.android.material.snackbar.Snackbar
 import io.reactivex.rxjava3.core.Single
-import kotlinx.android.synthetic.main.fragment_project.*
+import java.util.*
 import org.greenrobot.eventbus.Subscribe
 import timber.log.Timber
-import java.util.*
 
 /**
  * Shows the overview of the project
@@ -38,6 +40,27 @@ class ProjectFragment : BaseFragment() {
             return ProjectFragment()
         }
     }
+
+    private val swipeRefreshLayout: LabCoatSwipeRefreshLayout
+        get() = requireNotNull(requireView().findViewById<LabCoatSwipeRefreshLayout>(R.id.swipeRefreshLayout))
+
+    private val textCreator: TextView
+        get() = requireNotNull(requireView().findViewById<TextView>(R.id.textCreator))
+
+    private val rootStar: LinearLayout
+        get() = requireNotNull(requireView().findViewById<LinearLayout>(R.id.rootStar))
+
+    private val textStarCount: TextView
+        get() = requireNotNull(requireView().findViewById<TextView>(R.id.textStarCount))
+
+    private val rootFork: LinearLayout
+        get() = requireNotNull(requireView().findViewById<LinearLayout>(R.id.rootFork))
+
+    private val textForksCount: TextView
+        get() = requireNotNull(requireView().findViewById<TextView>(R.id.textForksCount))
+
+    private val textOverview: TextView
+        get() = requireNotNull(requireView().findViewById<TextView>(R.id.textOverview))
 
     private var project: Project? = null
     private var branchName: String? = null

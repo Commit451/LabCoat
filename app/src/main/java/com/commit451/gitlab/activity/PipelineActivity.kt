@@ -4,7 +4,10 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.FrameLayout
+import android.widget.LinearLayout
 import androidx.appcompat.widget.Toolbar
+import androidx.viewpager.widget.ViewPager
 import com.commit451.gitlab.App
 import com.commit451.gitlab.R
 import com.commit451.gitlab.adapter.PipelinePagerAdapter
@@ -12,9 +15,9 @@ import com.commit451.gitlab.event.PipelineChangedEvent
 import com.commit451.gitlab.extension.with
 import com.commit451.gitlab.model.api.Pipeline
 import com.commit451.gitlab.model.api.Project
+import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.snackbar.Snackbar
-import kotlinx.android.synthetic.main.activity_pipeline.*
-import kotlinx.android.synthetic.main.progress_fullscreen.*
+import com.google.android.material.tabs.TabLayout
 import timber.log.Timber
 
 /**
@@ -34,6 +37,21 @@ class PipelineActivity : BaseActivity() {
             return intent
         }
     }
+
+    private val root: LinearLayout
+        get() = requireNotNull(findViewById<LinearLayout>(R.id.root))
+
+    private val toolbar: MaterialToolbar
+        get() = requireNotNull(findViewById<MaterialToolbar>(R.id.toolbar))
+
+    private val tabLayout: TabLayout
+        get() = requireNotNull(findViewById<TabLayout>(R.id.tabLayout))
+
+    private val viewPager: ViewPager
+        get() = requireNotNull(findViewById<ViewPager>(R.id.viewPager))
+
+    private val fullscreenProgress: FrameLayout
+        get() = requireNotNull(findViewById<FrameLayout>(R.id.fullscreenProgress))
 
     private lateinit var project: Project
     private lateinit var pipeline: Pipeline

@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import androidx.viewpager.widget.ViewPager
 import com.commit451.gitlab.R
 import com.commit451.gitlab.activity.BaseActivity
 import com.commit451.gitlab.adapter.ProjectsPagerAdapter
@@ -14,7 +15,7 @@ import com.commit451.gitlab.api.OkHttpClientFactory
 import com.commit451.gitlab.fragment.ProjectsFragment
 import com.commit451.gitlab.model.Account
 import com.commit451.gitlab.model.api.Project
-import kotlinx.android.synthetic.main.activity_project_feed_widget_configure.*
+import com.google.android.material.tabs.TabLayout
 
 /**
  * You chose your account, now choose your project!
@@ -32,6 +33,12 @@ class ProjectFeedWidgetConfigureProjectActivity : BaseActivity(), ProjectsFragme
             return intent
         }
     }
+
+    private val tabLayout: TabLayout
+        get() = requireNotNull(findViewById<TabLayout>(R.id.tabLayout))
+
+    private val viewPager: ViewPager
+        get() = requireNotNull(findViewById<ViewPager>(R.id.viewPager))
 
     private lateinit var gitLabInstance: GitLab
 

@@ -4,7 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import com.commit451.gitlab.R
-import kotlinx.android.synthetic.main.activity_debug.*
+import com.google.android.material.appbar.MaterialToolbar
 
 /**
  * Allows some debugging
@@ -17,6 +17,9 @@ class DebugActivity : BaseActivity() {
             return Intent(context, DebugActivity::class.java)
         }
     }
+
+    private val toolbar: MaterialToolbar
+        get() = requireNotNull(findViewById<MaterialToolbar>(R.id.toolbar))
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

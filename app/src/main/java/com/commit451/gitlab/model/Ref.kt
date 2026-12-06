@@ -1,7 +1,7 @@
 package com.commit451.gitlab.model
 
 import android.os.Parcelable
-import kotlinx.android.parcel.Parcelize
+import kotlinx.parcelize.Parcelize
 
 /**
  * Local only model that references either a branch or a tag, and holds its type

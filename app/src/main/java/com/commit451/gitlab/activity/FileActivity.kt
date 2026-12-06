@@ -6,6 +6,8 @@ import android.os.Bundle
 import android.text.Html
 import android.view.View
 import android.webkit.MimeTypeMap
+import android.widget.FrameLayout
+import androidx.coordinatorlayout.widget.CoordinatorLayout
 import com.commit451.addendum.design.snackbar
 import com.commit451.addendum.extra
 import com.commit451.gitlab.App
@@ -17,10 +19,10 @@ import com.commit451.gitlab.extension.with
 import com.commit451.gitlab.model.api.Project
 import com.commit451.gitlab.model.api.RepositoryFile
 import com.commit451.gitlab.util.IntentUtil
-import kotlinx.android.synthetic.main.activity_file.*
-import kotlinx.android.synthetic.main.progress_fullscreen.*
-import timber.log.Timber
+import com.commit451.gitlab.view.BetterWebView
+import com.google.android.material.appbar.MaterialToolbar
 import java.nio.charset.Charset
+import timber.log.Timber
 
 class FileActivity : BaseActivity() {
 
@@ -48,6 +50,18 @@ class FileActivity : BaseActivity() {
             return filename.substring(extStart)
         }
     }
+
+    private val root: CoordinatorLayout
+        get() = requireNotNull(findViewById<CoordinatorLayout>(R.id.root))
+
+    private val toolbar: MaterialToolbar
+        get() = requireNotNull(findViewById<MaterialToolbar>(R.id.toolbar))
+
+    private val webViewFileBlob: BetterWebView
+        get() = requireNotNull(findViewById<BetterWebView>(R.id.webViewFileBlob))
+
+    private val fullscreenProgress: FrameLayout
+        get() = requireNotNull(findViewById<FrameLayout>(R.id.fullscreenProgress))
 
     private val project by extra<Project>(KEY_PROJECT)
     private val path by extra<String>(KEY_PATH)

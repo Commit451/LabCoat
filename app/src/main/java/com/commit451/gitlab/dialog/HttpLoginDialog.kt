@@ -1,11 +1,28 @@
 package com.commit451.gitlab.dialog
 
 import android.content.Context
+import android.widget.Button
+import android.widget.EditText
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatDialog
 import com.commit451.gitlab.R
-import kotlinx.android.synthetic.main.dialog_http_login.*
 
 class HttpLoginDialog(context: Context, realm: String, loginListener: LoginListener) : AppCompatDialog(context) {
+
+    private val textMessage: TextView
+        get() = requireNotNull(findViewById<TextView>(R.id.textMessage))
+
+    private val textUsername: EditText
+        get() = requireNotNull(findViewById<EditText>(R.id.textUsername))
+
+    private val textPassword: EditText
+        get() = requireNotNull(findViewById<EditText>(R.id.textPassword))
+
+    private val buttonOk: Button
+        get() = requireNotNull(findViewById<Button>(R.id.buttonOk))
+
+    private val buttonCancel: Button
+        get() = requireNotNull(findViewById<Button>(R.id.buttonCancel))
 
     init {
         setContentView(R.layout.dialog_http_login)

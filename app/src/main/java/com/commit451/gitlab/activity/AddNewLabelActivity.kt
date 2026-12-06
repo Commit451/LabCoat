@@ -6,6 +6,9 @@ import android.content.Intent
 import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import android.view.View
+import android.widget.FrameLayout
+import android.widget.ImageView
+import android.widget.LinearLayout
 import androidx.annotation.ColorInt
 import androidx.appcompat.widget.Toolbar
 import com.afollestad.materialdialogs.color.ColorChooserDialog
@@ -16,8 +19,9 @@ import com.commit451.gitlab.extension.checkValid
 import com.commit451.gitlab.extension.text
 import com.commit451.gitlab.extension.with
 import com.commit451.gitlab.util.ColorUtil
-import kotlinx.android.synthetic.main.activity_add_new_label.*
-import kotlinx.android.synthetic.main.progress_fullscreen.*
+import com.google.android.material.appbar.MaterialToolbar
+import com.google.android.material.textfield.TextInputEditText
+import com.google.android.material.textfield.TextInputLayout
 import retrofit2.HttpException
 import timber.log.Timber
 
@@ -38,6 +42,27 @@ class AddNewLabelActivity : BaseActivity(), ColorChooserDialog.ColorCallback {
             return intent
         }
     }
+
+    private val root: FrameLayout
+        get() = requireNotNull(findViewById<FrameLayout>(R.id.root))
+
+    private val toolbar: MaterialToolbar
+        get() = requireNotNull(findViewById<MaterialToolbar>(R.id.toolbar))
+
+    private val textInputLayoutTitle: TextInputLayout
+        get() = requireNotNull(findViewById<TextInputLayout>(R.id.textInputLayoutTitle))
+
+    private val textDescription: TextInputEditText
+        get() = requireNotNull(findViewById<TextInputEditText>(R.id.textDescription))
+
+    private val rootColor: LinearLayout
+        get() = requireNotNull(findViewById<LinearLayout>(R.id.rootColor))
+
+    private val imageColor: ImageView
+        get() = requireNotNull(findViewById<ImageView>(R.id.imageColor))
+
+    private val fullscreenProgress: FrameLayout
+        get() = requireNotNull(findViewById<FrameLayout>(R.id.fullscreenProgress))
 
     var chosenColor = -1
 

@@ -6,6 +6,10 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
+import android.widget.FrameLayout
+import android.widget.Spinner
+import android.widget.TextView
+import androidx.recyclerview.widget.RecyclerView
 import com.commit451.gitlab.App
 import com.commit451.gitlab.R
 import com.commit451.gitlab.activity.ProjectActivity
@@ -17,10 +21,10 @@ import com.commit451.gitlab.model.api.Milestone
 import com.commit451.gitlab.model.api.Project
 import com.commit451.gitlab.navigation.Navigator
 import com.commit451.gitlab.util.LoadHelper
+import com.commit451.gitlab.view.LabCoatSwipeRefreshLayout
 import com.commit451.gitlab.viewHolder.MilestoneViewHolder
+import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.google.android.material.snackbar.Snackbar
-import kotlinx.android.synthetic.main.fragment_milestones.*
-import kotlinx.android.synthetic.main.fragment_milestones.swipeRefreshLayout
 import org.greenrobot.eventbus.Subscribe
 
 class MilestonesFragment : BaseFragment() {
@@ -31,6 +35,24 @@ class MilestonesFragment : BaseFragment() {
             return MilestonesFragment()
         }
     }
+
+    private val root: FrameLayout
+        get() = requireNotNull(requireView().findViewById<FrameLayout>(R.id.root))
+
+    private val spinnerStates: Spinner
+        get() = requireNotNull(requireView().findViewById<Spinner>(R.id.spinnerStates))
+
+    private val swipeRefreshLayout: LabCoatSwipeRefreshLayout
+        get() = requireNotNull(requireView().findViewById<LabCoatSwipeRefreshLayout>(R.id.swipeRefreshLayout))
+
+    private val listMilestones: RecyclerView
+        get() = requireNotNull(requireView().findViewById<RecyclerView>(R.id.listMilestones))
+
+    private val textMessage: TextView
+        get() = requireNotNull(requireView().findViewById<TextView>(R.id.textMessage))
+
+    private val buttonAdd: FloatingActionButton
+        get() = requireNotNull(requireView().findViewById<FloatingActionButton>(R.id.buttonAdd))
 
     private lateinit var adapter: BaseAdapter<Milestone, MilestoneViewHolder>
     private lateinit var loadHelper: LoadHelper<Milestone>

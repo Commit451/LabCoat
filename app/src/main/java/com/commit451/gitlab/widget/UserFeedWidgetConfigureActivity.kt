@@ -5,18 +5,29 @@ import android.appwidget.AppWidgetManager
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.TextView
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.commit451.gitlab.R
 import com.commit451.gitlab.activity.BaseActivity
 import com.commit451.gitlab.data.Prefs
 import com.commit451.gitlab.model.Account
-import kotlinx.android.synthetic.main.activity_feed_widget_configure.*
+import com.google.android.material.appbar.MaterialToolbar
 import timber.log.Timber
 
 /**
  * The configuration screen for the ExampleAppWidgetProvider widget sample.
  */
 class UserFeedWidgetConfigureActivity : BaseActivity() {
+
+    private val toolbar: MaterialToolbar
+        get() = requireNotNull(findViewById<MaterialToolbar>(R.id.toolbar))
+
+    private val list: RecyclerView
+        get() = requireNotNull(findViewById<RecyclerView>(R.id.list))
+
+    private val textMessage: TextView
+        get() = requireNotNull(findViewById<TextView>(R.id.textMessage))
 
     private lateinit var adapterAccounts: AccountsAdapter
 

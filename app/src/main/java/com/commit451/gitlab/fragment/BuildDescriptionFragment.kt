@@ -4,17 +4,19 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
+import androidx.coordinatorlayout.widget.CoordinatorLayout
 import com.commit451.gitlab.App
 import com.commit451.gitlab.R
 import com.commit451.gitlab.event.BuildChangedEvent
 import com.commit451.gitlab.extension.with
 import com.commit451.gitlab.model.api.*
 import com.commit451.gitlab.util.DateUtil
+import com.commit451.gitlab.view.LabCoatSwipeRefreshLayout
 import com.google.android.material.snackbar.Snackbar
-import kotlinx.android.synthetic.main.fragment_build_description.*
+import java.util.*
 import org.greenrobot.eventbus.Subscribe
 import timber.log.Timber
-import java.util.*
 
 /**
  * Shows the details of a build
@@ -35,6 +37,45 @@ class BuildDescriptionFragment : BaseFragment() {
             return fragment
         }
     }
+
+    private val root: CoordinatorLayout
+        get() = requireNotNull(requireView().findViewById<CoordinatorLayout>(R.id.root))
+
+    private val swipeRefreshLayout: LabCoatSwipeRefreshLayout
+        get() = requireNotNull(requireView().findViewById<LabCoatSwipeRefreshLayout>(R.id.swipeRefreshLayout))
+
+    private val textPipeline: TextView
+        get() = requireNotNull(requireView().findViewById<TextView>(R.id.textPipeline))
+
+    private val textStage: TextView
+        get() = requireNotNull(requireView().findViewById<TextView>(R.id.textStage))
+
+    private val textName: TextView
+        get() = requireNotNull(requireView().findViewById<TextView>(R.id.textName))
+
+    private val textStatus: TextView
+        get() = requireNotNull(requireView().findViewById<TextView>(R.id.textStatus))
+
+    private val textDuration: TextView
+        get() = requireNotNull(requireView().findViewById<TextView>(R.id.textDuration))
+
+    private val textCreated: TextView
+        get() = requireNotNull(requireView().findViewById<TextView>(R.id.textCreated))
+
+    private val textFinished: TextView
+        get() = requireNotNull(requireView().findViewById<TextView>(R.id.textFinished))
+
+    private val textRunner: TextView
+        get() = requireNotNull(requireView().findViewById<TextView>(R.id.textRunner))
+
+    private val textRef: TextView
+        get() = requireNotNull(requireView().findViewById<TextView>(R.id.textRef))
+
+    private val textAuthor: TextView
+        get() = requireNotNull(requireView().findViewById<TextView>(R.id.textAuthor))
+
+    private val textMessage: TextView
+        get() = requireNotNull(requireView().findViewById<TextView>(R.id.textMessage))
 
     private lateinit var project: Project
     private lateinit var build: Build

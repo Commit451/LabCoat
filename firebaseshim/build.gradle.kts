@@ -1,21 +1,23 @@
-import org.jetbrains.kotlin.config.KotlinCompilerVersion
-
 plugins {
-    id("com.android.library")
-    id("kotlin-android")
+    alias(libs.plugins.androidLibrary)
 }
 
 android {
-    compileSdkVersion(29)
+    namespace = "com.commit451.firebaseshim"
+    compileSdk = libs.versions.compileSdk.get().toInt()
 
     defaultConfig {
-        minSdkVersion(21)
-        targetSdkVersion(29)
+        minSdk = libs.versions.minSdk.get().toInt()
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
     }
 }
 
 dependencies {
-    api(kotlin("stdlib-jdk7", KotlinCompilerVersion.VERSION))
-    api("com.jakewharton.timber:timber:4.7.1")
-    compileOnly("com.crashlytics.sdk.android:crashlytics:2.10.1")
+    api(libs.kotlinStdlib)
+    api(libs.timber)
+    compileOnly(libs.crashlytics)
 }

@@ -6,7 +6,10 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.MenuItem
 import android.view.View
+import android.widget.FrameLayout
+import android.widget.TextView
 import androidx.appcompat.widget.Toolbar
+import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.commit451.gitlab.App
@@ -20,10 +23,11 @@ import com.commit451.gitlab.model.api.Issue
 import com.commit451.gitlab.model.api.Milestone
 import com.commit451.gitlab.model.api.Project
 import com.commit451.gitlab.navigation.Navigator
+import com.commit451.gitlab.view.LabCoatSwipeRefreshLayout
+import com.google.android.material.appbar.MaterialToolbar
+import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.google.android.material.snackbar.Snackbar
 import io.reactivex.rxjava3.core.Single
-import kotlinx.android.synthetic.main.activity_milestone.*
-import kotlinx.android.synthetic.main.progress_fullscreen.*
 import org.greenrobot.eventbus.Subscribe
 import timber.log.Timber
 
@@ -41,6 +45,30 @@ class MilestoneActivity : BaseActivity() {
             return intent
         }
     }
+
+    private val root: CoordinatorLayout
+        get() = requireNotNull(findViewById<CoordinatorLayout>(R.id.root))
+
+    private val toolbar: MaterialToolbar
+        get() = requireNotNull(findViewById<MaterialToolbar>(R.id.toolbar))
+
+    private val swipeRefreshLayout: LabCoatSwipeRefreshLayout
+        get() = requireNotNull(findViewById<LabCoatSwipeRefreshLayout>(R.id.swipeRefreshLayout))
+
+    private val listIssues: RecyclerView
+        get() = requireNotNull(findViewById<RecyclerView>(R.id.listIssues))
+
+    private val textMessage: TextView
+        get() = requireNotNull(findViewById<TextView>(R.id.textMessage))
+
+    private val buttonEdit: FloatingActionButton
+        get() = requireNotNull(findViewById<FloatingActionButton>(R.id.buttonEdit))
+
+    private val buttonAdd: FloatingActionButton
+        get() = requireNotNull(findViewById<FloatingActionButton>(R.id.buttonAdd))
+
+    private val fullscreenProgress: FrameLayout
+        get() = requireNotNull(findViewById<FrameLayout>(R.id.fullscreenProgress))
 
     private lateinit var adapterMilestoneIssues: MilestoneIssueAdapter
     private lateinit var layoutManagerIssues: LinearLayoutManager

@@ -4,7 +4,7 @@ import android.os.Parcelable
 import androidx.annotation.StringDef
 import com.commit451.gitlab.api.converter.DashDateAdapter
 import com.squareup.moshi.Json
-import kotlinx.android.parcel.Parcelize
+import kotlinx.parcelize.Parcelize
 import java.util.Date
 
 @Parcelize

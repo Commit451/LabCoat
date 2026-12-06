@@ -9,6 +9,9 @@ import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 import android.os.Bundle
 import android.view.View
+import android.widget.FrameLayout
+import android.widget.LinearLayout
+import android.widget.TextView
 import coil.api.load
 import com.commit451.addendum.design.snackbar
 import com.commit451.gimbal.Gimbal
@@ -22,12 +25,14 @@ import com.commit451.gitlab.model.api.Contributor
 import com.commit451.gitlab.navigation.Navigator
 import com.commit451.gitlab.util.ImageUtil
 import com.commit451.gitlab.util.IntentUtil
+import com.commit451.gitlab.view.LabCoatProgressView
+import com.commit451.gitlab.view.PhysicsFlowLayout
+import com.google.android.material.appbar.MaterialToolbar
 import com.jawnnypoo.physicslayout.Physics
 import com.jawnnypoo.physicslayout.PhysicsConfig
 import com.jawnnypoo.physicslayout.Shape
 import com.wefika.flowlayout.FlowLayout
 import de.hdodenhof.circleimageview.CircleImageView
-import kotlinx.android.synthetic.main.activity_about.*
 import org.jbox2d.common.Vec2
 import timber.log.Timber
 
@@ -43,6 +48,24 @@ class AboutActivity : BaseActivity() {
             return Intent(context, AboutActivity::class.java)
         }
     }
+
+    private val root: FrameLayout
+        get() = requireNotNull(findViewById<FrameLayout>(R.id.root))
+
+    private val toolbar: MaterialToolbar
+        get() = requireNotNull(findViewById<MaterialToolbar>(R.id.toolbar))
+
+    private val contributors: TextView
+        get() = requireNotNull(findViewById<TextView>(R.id.contributors))
+
+    private val physicsLayout: PhysicsFlowLayout
+        get() = requireNotNull(findViewById<PhysicsFlowLayout>(R.id.physicsLayout))
+
+    private val sauce: LinearLayout
+        get() = requireNotNull(findViewById<LinearLayout>(R.id.sauce))
+
+    private val progress: LabCoatProgressView
+        get() = requireNotNull(findViewById<LabCoatProgressView>(R.id.progress))
 
     private lateinit var sensorManager: SensorManager
     private lateinit var gimbal: Gimbal

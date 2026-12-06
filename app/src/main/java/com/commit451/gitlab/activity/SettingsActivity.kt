@@ -3,11 +3,13 @@ package com.commit451.gitlab.activity
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.widget.LinearLayout
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatDelegate
 import com.commit451.gitlab.R
 import com.commit451.gitlab.data.Prefs
-import kotlinx.android.synthetic.main.activity_settings.*
+import com.google.android.material.appbar.MaterialToolbar
+import com.google.android.material.switchmaterial.SwitchMaterial
 
 
 /**
@@ -21,6 +23,18 @@ class SettingsActivity : BaseActivity() {
             return Intent(context, SettingsActivity::class.java)
         }
     }
+
+    private val toolbar: MaterialToolbar
+        get() = requireNotNull(findViewById<MaterialToolbar>(R.id.toolbar))
+
+    private val rootRequireDeviceAuth: LinearLayout
+        get() = requireNotNull(findViewById<LinearLayout>(R.id.rootRequireDeviceAuth))
+
+    private val switchRequireAuth: SwitchMaterial
+        get() = requireNotNull(findViewById<SwitchMaterial>(R.id.switchRequireAuth))
+
+    private val rootAppearance: LinearLayout
+        get() = requireNotNull(findViewById<LinearLayout>(R.id.rootAppearance))
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

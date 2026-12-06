@@ -4,6 +4,9 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
+import android.widget.TextView
+import androidx.core.widget.NestedScrollView
 import com.commit451.gitlab.App
 import com.commit451.gitlab.R
 import com.commit451.gitlab.event.BuildChangedEvent
@@ -11,7 +14,7 @@ import com.commit451.gitlab.extension.getRawBuildUrl
 import com.commit451.gitlab.extension.with
 import com.commit451.gitlab.model.api.Build
 import com.commit451.gitlab.model.api.Project
-import kotlinx.android.synthetic.main.fragment_build_log.*
+import com.commit451.gitlab.view.LabCoatSwipeRefreshLayout
 import org.greenrobot.eventbus.Subscribe
 import timber.log.Timber
 
@@ -34,6 +37,24 @@ class BuildLogFragment : BaseFragment() {
             return fragment
         }
     }
+
+    private val swipeRefreshLayout: LabCoatSwipeRefreshLayout
+        get() = requireNotNull(requireView().findViewById<LabCoatSwipeRefreshLayout>(R.id.swipeRefreshLayout))
+
+    private val scrollView: NestedScrollView
+        get() = requireNotNull(requireView().findViewById<NestedScrollView>(R.id.scrollView))
+
+    private val buttonBottom: ImageView
+        get() = requireNotNull(requireView().findViewById<ImageView>(R.id.buttonBottom))
+
+    private val textLog: TextView
+        get() = requireNotNull(requireView().findViewById<TextView>(R.id.textLog))
+
+    private val buttonTop: ImageView
+        get() = requireNotNull(requireView().findViewById<ImageView>(R.id.buttonTop))
+
+    private val textMessage: TextView
+        get() = requireNotNull(requireView().findViewById<TextView>(R.id.textMessage))
 
     private lateinit var project: Project
     private lateinit var build: Build

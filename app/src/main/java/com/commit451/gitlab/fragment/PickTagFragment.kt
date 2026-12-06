@@ -6,7 +6,9 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.commit451.gitlab.App
 import com.commit451.gitlab.R
 import com.commit451.gitlab.activity.PickBranchOrTagActivity
@@ -14,7 +16,7 @@ import com.commit451.gitlab.adapter.TagAdapter
 import com.commit451.gitlab.extension.with
 import com.commit451.gitlab.model.Ref
 import com.commit451.gitlab.model.api.Tag
-import kotlinx.android.synthetic.main.fragment_pick_tag.*
+import com.commit451.gitlab.view.LabCoatProgressView
 import timber.log.Timber
 
 /**
@@ -36,6 +38,15 @@ class PickTagFragment : BaseFragment() {
             return fragment
         }
     }
+
+    private val listProjects: RecyclerView
+        get() = requireNotNull(requireView().findViewById<RecyclerView>(R.id.listProjects))
+
+    private val textMessage: TextView
+        get() = requireNotNull(requireView().findViewById<TextView>(R.id.textMessage))
+
+    private val progress: LabCoatProgressView
+        get() = requireNotNull(requireView().findViewById<LabCoatProgressView>(R.id.progress))
 
     private lateinit var adapterTags: TagAdapter
 

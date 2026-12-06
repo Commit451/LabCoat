@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.commit451.gitlab.App
 import com.commit451.gitlab.R
@@ -14,11 +15,11 @@ import com.commit451.gitlab.model.api.CommitUser
 import com.commit451.gitlab.model.api.Pipeline
 import com.commit451.gitlab.model.api.Project
 import com.commit451.gitlab.util.DateUtil
+import com.commit451.gitlab.view.LabCoatSwipeRefreshLayout
 import com.google.android.material.snackbar.Snackbar
-import kotlinx.android.synthetic.main.fragment_pipeline_description.*
+import java.util.*
 import org.greenrobot.eventbus.Subscribe
 import timber.log.Timber
-import java.util.*
 
 /**
  * Shows the details of a pipeline
@@ -39,6 +40,36 @@ class PipelineJobsFragment : BaseFragment() {
             return fragment
         }
     }
+
+    private val root: CoordinatorLayout
+        get() = requireNotNull(requireView().findViewById<CoordinatorLayout>(R.id.root))
+
+    private val swipeRefreshLayout: LabCoatSwipeRefreshLayout
+        get() = requireNotNull(requireView().findViewById<LabCoatSwipeRefreshLayout>(R.id.swipeRefreshLayout))
+
+    private val textNumber: TextView
+        get() = requireNotNull(requireView().findViewById<TextView>(R.id.textNumber))
+
+    private val textStatus: TextView
+        get() = requireNotNull(requireView().findViewById<TextView>(R.id.textStatus))
+
+    private val textDuration: TextView
+        get() = requireNotNull(requireView().findViewById<TextView>(R.id.textDuration))
+
+    private val textCreated: TextView
+        get() = requireNotNull(requireView().findViewById<TextView>(R.id.textCreated))
+
+    private val textFinished: TextView
+        get() = requireNotNull(requireView().findViewById<TextView>(R.id.textFinished))
+
+    private val textRef: TextView
+        get() = requireNotNull(requireView().findViewById<TextView>(R.id.textRef))
+
+    private val textSha: TextView
+        get() = requireNotNull(requireView().findViewById<TextView>(R.id.textSha))
+
+    private val textAuthor: TextView
+        get() = requireNotNull(requireView().findViewById<TextView>(R.id.textAuthor))
 
     private lateinit var project: Project
     private lateinit var pipeline: Pipeline

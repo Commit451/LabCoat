@@ -7,7 +7,10 @@ import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import android.view.View
+import android.widget.ImageView
+import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.palette.graphics.Palette
+import androidx.viewpager.widget.ViewPager
 import coil.api.load
 import com.commit451.addendum.design.snackbar
 import com.commit451.addendum.themeAttrColor
@@ -19,7 +22,10 @@ import com.commit451.gitlab.adapter.GroupPagerAdapter
 import com.commit451.gitlab.extension.with
 import com.commit451.gitlab.image.PaletteImageViewTarget
 import com.commit451.gitlab.model.api.Group
-import kotlinx.android.synthetic.main.activity_group.*
+import com.commit451.gitlab.view.LabCoatProgressView
+import com.google.android.material.appbar.CollapsingToolbarLayout
+import com.google.android.material.appbar.MaterialToolbar
+import com.google.android.material.tabs.TabLayout
 import timber.log.Timber
 
 /**
@@ -44,6 +50,27 @@ class GroupActivity : BaseActivity() {
             return intent
         }
     }
+
+    private val root: CoordinatorLayout
+        get() = requireNotNull(findViewById<CoordinatorLayout>(R.id.root))
+
+    private val collapsingToolbarLayout: CollapsingToolbarLayout
+        get() = requireNotNull(findViewById<CollapsingToolbarLayout>(R.id.collapsingToolbarLayout))
+
+    private val backdrop: ImageView
+        get() = requireNotNull(findViewById<ImageView>(R.id.backdrop))
+
+    private val toolbar: MaterialToolbar
+        get() = requireNotNull(findViewById<MaterialToolbar>(R.id.toolbar))
+
+    private val tabLayout: TabLayout
+        get() = requireNotNull(findViewById<TabLayout>(R.id.tabLayout))
+
+    private val viewPager: ViewPager
+        get() = requireNotNull(findViewById<ViewPager>(R.id.viewPager))
+
+    private val progress: LabCoatProgressView
+        get() = requireNotNull(findViewById<LabCoatProgressView>(R.id.progress))
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

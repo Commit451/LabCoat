@@ -8,8 +8,11 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.view.View
+import android.widget.FrameLayout
+import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.appcompat.widget.Toolbar
+import androidx.viewpager.widget.ViewPager
 import com.commit451.addendum.extraOrNull
 import com.commit451.alakazam.fadeOut
 import com.commit451.gitlab.App
@@ -24,10 +27,10 @@ import com.commit451.gitlab.model.api.Project
 import com.commit451.gitlab.navigation.DeepLinker
 import com.commit451.gitlab.navigation.Navigator
 import com.commit451.gitlab.util.IntentUtil
+import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.snackbar.Snackbar
+import com.google.android.material.tabs.TabLayout
 import io.reactivex.rxjava3.core.Single
-import kotlinx.android.synthetic.main.activity_project.*
-import kotlinx.android.synthetic.main.progress_fullscreen.*
 import timber.log.Timber
 
 class ProjectActivity : BaseActivity() {
@@ -65,6 +68,21 @@ class ProjectActivity : BaseActivity() {
             return intent
         }
     }
+
+    private val root: LinearLayout
+        get() = requireNotNull(findViewById<LinearLayout>(R.id.root))
+
+    private val toolbar: MaterialToolbar
+        get() = requireNotNull(findViewById<MaterialToolbar>(R.id.toolbar))
+
+    private val tabLayout: TabLayout
+        get() = requireNotNull(findViewById<TabLayout>(R.id.tabLayout))
+
+    private val viewPager: ViewPager
+        get() = requireNotNull(findViewById<ViewPager>(R.id.viewPager))
+
+    private val fullscreenProgress: FrameLayout
+        get() = requireNotNull(findViewById<FrameLayout>(R.id.fullscreenProgress))
 
     var project: Project? = null
     private var ref: Ref? = null

@@ -1,33 +1,29 @@
 buildscript {
-    repositories {
-        google()
-        mavenCentral()
-        jcenter()
-        maven(url = "https://maven.fabric.io/public")
-    }
-    dependencies {
-        classpath("com.android.tools.build:gradle:4.0.0")
-        classpath(kotlin("gradle-plugin", version = "1.3.72"))
-        classpath("io.fabric.tools:gradle:1.31.2")
-        classpath("com.google.gms:google-services:4.3.3")
-        classpath("com.apollographql.apollo:apollo-gradle-plugin:2.2.0")
+    // Keep the optional production integration out of credential-free builds.
+    if (file("app/google-services.json").isFile) {
+        repositories {
+            google()
+            mavenCentral()
+            maven(url = "https://maven.fabric.io/public")
+        }
+        dependencies {
+            classpath(libs.fabricGradle)
+            classpath(libs.googleServicesGradle)
+        }
     }
 }
 
 plugins {
-    id("com.github.ben-manes.versions") version "0.28.0"
+    alias(libs.plugins.androidApplication) apply false
+    alias(libs.plugins.androidLibrary) apply false
+    // Select KGP explicitly while Android modules use AGP's built-in Kotlin.
+    alias(libs.plugins.kotlinJvm) apply false
+    alias(libs.plugins.kotlinParcelize) apply false
+    // Retain the Apollo 2 generator/runtime, not its obsolete Android integration.
+    alias(libs.plugins.apollo) apply false
+    alias(libs.plugins.versions)
 }
 
-allprojects {
-    repositories {
-        google()
-        maven(url = "https://jitpack.io")
-        mavenCentral()
-        jcenter()
-        maven(url = "https://maven.fabric.io/public")
-    }
-}
-
-tasks.register("clean", Delete::class) {
-    delete(rootProject.buildDir)
+tasks.register<Delete>("clean") {
+    delete(layout.buildDirectory)
 }
