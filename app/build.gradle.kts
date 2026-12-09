@@ -10,11 +10,11 @@ plugins {
 }
 
 android {
-    compileSdkVersion(29)
+    compileSdkVersion(37)
     defaultConfig {
         applicationId = "com.commit451.gitlab"
         minSdkVersion(21)
-        targetSdkVersion(29)
+        targetSdkVersion(37)
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         versionCode = BuildHelper.appVersionCode()
         versionName = BuildHelper.appVersionName()
